@@ -570,6 +570,16 @@ function hds_render_quality_section(): string {
 		),
 	);
 
+	if ( function_exists( 'hds_home_content_pairs' ) ) {
+		$editable_cards = hds_home_content_pairs( 'quality_cards' );
+		if ( 4 === count( $editable_cards ) ) {
+			foreach ( $editable_cards as $index => $editable_card ) {
+				$blocks[ $index ]['title'] = $editable_card['title'];
+				$blocks[ $index ]['desc']  = $editable_card['desc'];
+			}
+		}
+	}
+
 	ob_start();
 	?>
 	<section class="hds-quality-section">
