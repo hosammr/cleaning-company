@@ -165,23 +165,9 @@ get_header();
 	<?php
 	echo hds_render_process_timeline( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		hds_about_content( 'quality_process_heading' ),
-		array(
-			array(
-				'title'       => __( 'Bespreken', 'hds' ),
-				'description' => __( 'Wij bespreken uw wensen en de werkzaamheden.', 'hds' ),
-			),
-			array(
-				'title'       => __( 'Afspraken maken', 'hds' ),
-				'description' => __( 'Wij maken duidelijke afspraken over de uitvoering.', 'hds' ),
-			),
-			array(
-				'title'       => __( 'Zorgvuldig uitvoeren', 'hds' ),
-				'description' => __( 'Wij voeren de werkzaamheden zorgvuldig uit volgens afspraak.', 'hds' ),
-			),
-			array(
-				'title'       => __( 'Evalueren', 'hds' ),
-				'description' => __( 'Wij blijven openstaan voor feedback en eventuele verbeteringen.', 'hds' ),
-			),
+		array_map( static function ( $item ) {
+				return [ 'title' => $item['title'], 'description' => $item['description'] ];
+			}, hds_about_content_pairs( 'quality_process' ) )
 		)
 	);
 	?>
@@ -204,23 +190,10 @@ get_header();
 			</header>
 			<div class="hds-usp-grid">
 				<?php
-				$verwachtingen = array(
-					array(
-						'title' => __( 'Duidelijke communicatie', 'hds' ),
-						'desc'  => __( 'U heeft één vast aanspreekpunt dat helder communiceert en met u meedenkt.', 'hds' ),
-						'icon'  => 'phone',
-					),
-					array(
-						'title' => __( 'Zorgvuldige uitvoering', 'hds' ),
-						'desc'  => __( 'Wij voeren de afgesproken werkzaamheden zorgvuldig en consequent uit.', 'hds' ),
-						'icon'  => 'check',
-					),
-					array(
-						'title' => __( 'Betrouwbare samenwerking', 'hds' ),
-						'desc'  => __( 'Wij komen onze afspraken na en blijven openstaan voor uw feedback.', 'hds' ),
-						'icon'  => 'shield',
-					),
-				);
+				$verwachtingen = array_map( static function ( $item, $index ) {
+					$icons = [ 'phone', 'check', 'shield' ];
+					return [ 'title' => $item['title'], 'desc' => $item['description'], 'icon' => $icons[ $index ] ?? 'check' ];
+				}, hds_about_content_pairs( 'quality_expectations' ), array_keys( hds_about_content_pairs( 'quality_expectations' ) ) );;
 
 				foreach ( $verwachtingen as $verwachting ) :
 					echo hds_usp_card( $verwachting['title'], $verwachting['desc'], hds_svg_icon( $verwachting['icon'], 22 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
