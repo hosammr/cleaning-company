@@ -14,6 +14,7 @@ function hds_about_content_fields(): array {
 		'over_values' => [ 'label' => 'Over HDS - kernwaarden (titel || beschrijving per regel)', 'default' => "Betrouwbaarheid || Afspraak is afspraak. U kunt op ons rekenen, elke dag weer.\nKwaliteit || Wij leveren consequent hoge kwaliteit met oog voor detail.\nFlexibiliteit || Wij stemmen onze werkzaamheden af op uw planning en bedrijfsprocessen.\nDuurzaamheid || Milieubewust werken met professionele producten en methoden.", 'type' => 'pairs' ],
 		'over_why_heading' => [ 'label' => 'Over HDS - waaromkop', 'default' => 'Waarom bedrijven kiezen voor Hamdoun Schoonmaak', 'type' => 'text' ],
 		'over_why' => [ 'label' => 'Over HDS - voordelen (titel || beschrijving per regel)', 'default' => "Jong en groeiend bedrijf || Hamdoun Schoonmaak is ongeveer twee jaar actief en blijft zich ontwikkelen en uitbreiden.\nRegionale partner || Wij kennen de provincie Groningen als geen ander.\nPersoonlijk contact || Geen callcenter, maar een vaste contactpersoon die u kent.\nVolledig verzekerd || U zit nooit met risico's. Onze diensten zijn volledig verzekerd.", 'type' => 'pairs' ],
+		'quality_hero_subtitle' => [ 'label' => 'Kwaliteit - Hero ondertitel', 'default' => 'Zorgvuldig werken, duidelijke afspraken en aandacht voor veiligheid.', 'type' => 'textarea' ],
 		'quality_about_heading' => [ 'label' => 'Kwaliteit - introductiekop', 'default' => 'Kwaliteit begint met duidelijke afspraken', 'type' => 'text' ],
 		'quality_about_text' => [ 'label' => 'Kwaliteit - introductietekst', 'default' => 'Kwaliteit begint met goed luisteren. Wij nemen de tijd om uw wensen te begrijpen, maken duidelijke afspraken en voeren het werk vervolgens zorgvuldig uit. Zo weet u wat u van ons kunt verwachten.', 'type' => 'textarea' ],
 		'quality_principles_heading' => [ 'label' => 'Kwaliteit - principeskop', 'default' => 'Onze kwaliteitsprincipes', 'type' => 'text' ],
@@ -84,7 +85,7 @@ function hds_about_content_render_page(): void {
 	$fields = hds_about_content_fields();
 	$groups = [
 		'Over HDS' => [ 'over_mission_heading', 'over_mission', 'over_values_heading', 'over_values', 'over_why_heading', 'over_why' ],
-		'Kwaliteit & Veiligheid' => [ 'quality_about_heading', 'quality_about_text', 'quality_principles_heading', 'quality_principles', 'quality_safety_heading', 'quality_safety_text', 'quality_safety_list', 'quality_safety_button', 'quality_process_heading', 'quality_process', 'quality_sustainability_heading', 'quality_sustainability_text', 'quality_expect_heading', 'quality_expectations', 'quality_faq_heading', 'quality_faq_intro', 'quality_faq', 'quality_cta_heading', 'quality_cta_text' ],
+		'Kwaliteit & Veiligheid' => [ 'quality_hero_subtitle', 'quality_about_heading', 'quality_about_text', 'quality_principles_heading', 'quality_principles', 'quality_safety_heading', 'quality_safety_text', 'quality_safety_list', 'quality_safety_button', 'quality_process_heading', 'quality_process', 'quality_sustainability_heading', 'quality_sustainability_text', 'quality_expect_heading', 'quality_expectations', 'quality_faq_heading', 'quality_faq_intro', 'quality_faq', 'quality_cta_heading', 'quality_cta_text' ],
 	];
 	?>
 	<div class="wrap">
