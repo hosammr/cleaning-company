@@ -189,7 +189,7 @@ function hds_content_manager_render_services_page(): void {
 		$slug = array_key_first( $services );
 	}
 
-	$service = $services[ $slug ];
+	$service = hds_get_service( $slug );
 	$intro   = $service['intro'];
 	?>
 	<div class="wrap">
