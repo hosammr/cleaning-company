@@ -201,10 +201,10 @@ get_header();
 					</div>
 				<?php elseif ( 'over-hds' === $slug && 'why' === $section['key'] ) : ?>
 					<ul class="hds-why-points">
-						<?php foreach ( hds_get_why_hamdoun_strengths() as $point ) : ?>
+						<?php foreach ( $section['items'] as $point ) : ?>
 							<li class="hds-why-points__item">
 								<span class="hds-why-points__icon" aria-hidden="true"><?php echo hds_svg_icon( 'check', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-								<span><?php echo esc_html( $point ); ?></span>
+								<span><strong><?php echo esc_html( $point['title'] ); ?></strong> <?php echo esc_html( $point['description'] ); ?></span>
 							</li>
 						<?php endforeach; ?>
 					</ul>
