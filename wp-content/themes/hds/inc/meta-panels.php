@@ -33,8 +33,14 @@ function hds_enqueue_meta_panel_scripts(): void {
 
 	wp_set_script_translations( 'hds-meta-panels', 'hds', HDS_DIR . '/languages' );
 
+	$post_id         = isset( $_GET['post'] ) ? absint( wp_unslash( $_GET['post'] ) ) : 0;
+	$editor_post     = $post_id ? get_post( $post_id ) : null;
+	$service_slugs   = function_exists( 'hds_get_services' ) ? array_keys( hds_get_services() ) : [];
+	$is_service_page = $editor_post && 'page' === $editor_post->post_type && in_array( $editor_post->post_name, $service_slugs, true );
+
 	wp_localize_script( 'hds-meta-panels', 'hdsMetaPanelsData', [
-		'postType'  => $screen->post_type ?? '',
+		'postType'      => $screen->post_type ?? '',
+		'isServicePage' => (bool) $is_service_page,
 		'serviceFields' => [
 			'hds_subtitle' => [
 				'label'       => __( 'Ondertitel', 'hds' ),
