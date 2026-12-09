@@ -673,7 +673,7 @@ get_header();
 	echo hds_cta_section(
 		hds_contact_content( 'contact_cta_heading' ),
 		hds_contact_content( 'contact_cta_text' ),
-		__( 'Offerte aanvragen', 'hds' ),
+		hds_contact_content( 'contact_cta_button' ),
 		home_url( '/offerte-aanvragen/' )
 	);
 	?>
