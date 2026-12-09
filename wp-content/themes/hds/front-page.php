@@ -99,7 +99,7 @@ get_header();
 				?>
 				<p style="margin-top:var(--wp--preset--spacing--6);text-align:center">
 					<a href="<?php echo esc_url( home_url( '/referenties/' ) ); ?>" class="btn btn--outline">
-						<?php esc_html_e( 'Bekijk alle referenties', 'hds' ); ?>
+						<?php echo esc_html( hds_home_content( 'testimonials_link_text' ) ); ?>
 					</a>
 				</p>
 			</div>
@@ -108,6 +108,7 @@ get_header();
 	}
 
 	// Section 6: CTA Banner
+	$home_cta_trust = hds_home_content_lines( 'cta_trust' );
 	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Section HTML is composed from escaped fragments.
 	echo hds_cta_section(
 		hds_home_content( 'cta_title' ),
@@ -115,11 +116,7 @@ get_header();
 		hds_home_content( 'cta_button_text' ),
 		home_url( '/offerte-aanvragen/' ),
 		'light',
-		array(
-			hds_home_content_lines( 'cta_trust' )[0] ?? '',
-			hds_home_content_lines( 'cta_trust' )[1] ?? '',
-			hds_home_content_lines( 'cta_trust' )[2] ?? '',
-		),
+		$home_cta_trust,
 		hds_home_content( 'cta_eyebrow' ),
 		array(
 			'text' => hds_home_content( 'cta_secondary_text' ),
