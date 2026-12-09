@@ -23,7 +23,7 @@ get_header();
 
 	<?php
 	$hero_title     = get_the_title();
-	$hero_subtitle  = __( 'Zorgvuldig werken, duidelijke afspraken en aandacht voor veiligheid.', 'hds' );
+	$hero_subtitle  = hds_about_content( 'quality_safety_text' );
 	$hero_image_id  = (int) get_post_meta( get_the_ID(), 'hds_hero_image', true );
 	$hero_image_url = $hero_image_id ? wp_get_attachment_image_url( $hero_image_id, 'hds-hero' ) : '';
 	$hero_image_alt = __( 'Zorgvuldig en veilig schoonmaken door Hamdoun Schoonmaak', 'hds' );
@@ -46,10 +46,10 @@ get_header();
 	<section class="hds-usp-section" aria-labelledby="kwaliteit-intro-heading">
 		<div class="container">
 			<header class="hds-usp-header">
-				<h2 id="kwaliteit-intro-heading"><?php esc_html_e( 'Kwaliteit begint met duidelijke afspraken', 'hds' ); ?></h2>
+				<h2 id="kwaliteit-intro-heading"><?php echo esc_html( hds_about_content( 'quality_about_heading' ) ); ?></h2>
 			</header>
 			<p class="about-mission-text">
-				<?php esc_html_e( 'Kwaliteit begint met goed luisteren. Wij nemen de tijd om uw wensen te begrijpen, maken duidelijke afspraken en voeren het werk vervolgens zorgvuldig uit. Zo weet u wat u van ons kunt verwachten.', 'hds' ); ?>
+				<?php echo esc_html( hds_about_content( 'quality_about_text' ) ); ?>
 				<a href="<?php echo esc_url( home_url( '/over-hds/' ) ); ?>"><?php esc_html_e( 'Lees meer over Hamdoun Schoonmaak.', 'hds' ); ?></a>
 			</p>
 		</div>
@@ -58,7 +58,7 @@ get_header();
 	<section class="hds-usp-section" aria-labelledby="kwaliteit-principes-heading">
 		<div class="container">
 			<header class="hds-usp-header">
-				<h2 id="kwaliteit-principes-heading"><?php esc_html_e( 'Onze kwaliteitsprincipes', 'hds' ); ?></h2>
+				<h2 id="kwaliteit-principes-heading"><?php echo esc_html( hds_about_content( 'quality_principles_heading' ) ); ?></h2>
 			</header>
 			<div class="hds-usp-grid">
 				<?php
@@ -85,6 +85,12 @@ get_header();
 					),
 				);
 
+				if ( function_exists( 'hds_about_content_pairs' ) ) {
+					$icons = [ 'award', 'check', 'refresh', 'shield' ];
+					$principes = array_map( static function ( $item, $index ) use ( $icons ) {
+						return [ 'title' => $item['title'], 'desc' => $item['description'], 'icon' => $icons[ $index ] ?? 'check' ];
+					}, hds_about_content_pairs( 'quality_principles' ), array_keys( hds_about_content_pairs( 'quality_principles' ) ) );
+				}
 				foreach ( $principes as $principe ) :
 					echo hds_usp_card( $principe['title'], $principe['desc'], hds_svg_icon( $principe['icon'], 22 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				endforeach;
@@ -96,21 +102,19 @@ get_header();
 	<section class="kwaliteit-veilig" aria-labelledby="kwaliteit-veilig-heading">
 		<div class="container">
 			<header class="kwaliteit-veilig__header">
-				<h2 id="kwaliteit-veilig-heading"><?php esc_html_e( 'Veilig werken', 'hds' ); ?></h2>
+				<h2 id="kwaliteit-veilig-heading"><?php echo esc_html( hds_about_content( 'quality_safety_heading' ) ); ?></h2>
 			</header>
 			<div class="kwaliteit-veilig__grid">
 				<div class="kwaliteit-veilig__content">
 					<p>
-						<?php esc_html_e( 'Veiligheid is onderdeel van onze werkwijze. Wij letten op uw werkomgeving, de materialen die wij gebruiken en de mensen om ons heen. Onze medewerkers zijn in vaste dienst en kennen de locatie. Tijdens de werkzaamheden houden wij rekening met uw bedrijfsprocessen en openingstijden.', 'hds' ); ?>
+						<?php echo esc_html( hds_about_content( 'quality_safety_text' ) ); ?>
 					</p>
 					<ul class="kwaliteit-veilig__list">
-						<li><?php esc_html_e( 'Vast opgeleid personeel', 'hds' ); ?></li>
-						<li><?php esc_html_e( 'Eén vast aanspreekpunt', 'hds' ); ?></li>
-						<li><?php esc_html_e( 'Werkzaamheden buiten kantooruren mogelijk', 'hds' ); ?></li>
+						<?php foreach ( hds_about_content_lines( 'quality_safety_list' ) as $safety_item ) : ?><li><?php echo esc_html( $safety_item ); ?></li><?php endforeach; ?>
 					</ul>
 					<p>
 						<a href="<?php echo esc_url( home_url( '/offerte-aanvragen/' ) ); ?>" class="btn btn--primary">
-							<?php esc_html_e( 'Bespreek uw wensen', 'hds' ); ?>
+							<?php echo esc_html( hds_about_content( 'quality_safety_button' ) ); ?>
 						</a>
 					</p>
 				</div>
@@ -160,7 +164,7 @@ get_header();
 
 	<?php
 	echo hds_render_process_timeline( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		__( 'Onze kwaliteitsaanpak', 'hds' ),
+		hds_about_content( 'quality_process_heading' ),
 		array(
 			array(
 				'title'       => __( 'Bespreken', 'hds' ),
@@ -185,10 +189,10 @@ get_header();
 	<section class="hds-usp-section" aria-labelledby="kwaliteit-duurzaamheid-heading">
 		<div class="container">
 			<header class="hds-usp-header">
-				<h2 id="kwaliteit-duurzaamheid-heading"><?php esc_html_e( 'Duurzaamheid', 'hds' ); ?></h2>
+				<h2 id="kwaliteit-duurzaamheid-heading"><?php echo esc_html( hds_about_content( 'quality_sustainability_heading' ) ); ?></h2>
 			</header>
 			<p class="about-mission-text">
-				<?php esc_html_e( 'Milieubewust werken met professionele producten en methoden. Waar mogelijk werken wij bewust met professionele en milieubewuste schoonmaakmiddelen.', 'hds' ); ?>
+				<?php echo esc_html( hds_about_content( 'quality_sustainability_text' ) ); ?>
 			</p>
 		</div>
 	</section>
@@ -196,7 +200,7 @@ get_header();
 	<section class="hds-usp-section" aria-labelledby="kwaliteit-verwachtingen-heading">
 		<div class="container">
 			<header class="hds-usp-header">
-				<h2 id="kwaliteit-verwachtingen-heading"><?php esc_html_e( 'Wat mag u van ons verwachten?', 'hds' ); ?></h2>
+				<h2 id="kwaliteit-verwachtingen-heading"><?php echo esc_html( hds_about_content( 'quality_expect_heading' ) ); ?></h2>
 			</header>
 			<div class="hds-usp-grid">
 				<?php
@@ -232,37 +236,14 @@ get_header();
 	<section class="hds-faq-section" aria-labelledby="kwaliteit-faq-heading">
 		<div class="container">
 			<header class="hds-faq-header">
-				<h2 id="kwaliteit-faq-heading"><?php esc_html_e( 'Veelgestelde vragen', 'hds' ); ?></h2>
-				<p class="hds-faq-header__intro"><?php esc_html_e( 'Antwoorden op veelgestelde vragen over onze werkwijze en afspraken.', 'hds' ); ?></p>
+				<h2 id="kwaliteit-faq-heading"><?php echo esc_html( hds_about_content( 'quality_faq_heading' ) ); ?></h2>
+				<p class="hds-faq-header__intro"><?php echo esc_html( hds_about_content( 'quality_faq_intro' ) ); ?></p>
 			</header>
 			<div class="hds-faq-list">
 				<?php
-				$faq_items = array(
-					array(
-						'q' => __( 'Hoe gaat Hamdoun Schoonmaak te werk?', 'hds' ),
-						'a' => __( 'Wij bespreken eerst uw wensen en de werkzaamheden. Daarna maken wij duidelijke afspraken over de uitvoering en stemmen wij de werkwijze af op uw locatie.', 'hds' ),
-					),
-					array(
-						'q' => __( 'Kunnen wij vooraf onze wensen bespreken?', 'hds' ),
-						'a' => __( 'Ja. U heeft één vast aanspreekpunt dat de tijd neemt om uw wensen en de mogelijkheden te bespreken.', 'hds' ),
-					),
-					array(
-						'q' => __( 'Hoe houden jullie rekening met veiligheid?', 'hds' ),
-						'a' => __( 'Wij houden rekening met uw werkomgeving, de gebruikte materialen en de mensen om ons heen. Onze medewerkers zijn in vaste dienst en kennen de locatie.', 'hds' ),
-					),
-					array(
-						'q' => __( 'Hoe gaan jullie om met feedback op het werk?', 'hds' ),
-						'a' => __( 'Wij blijven openstaan voor feedback en gebruiken uw opmerkingen om de werkzaamheden waar mogelijk te verbeteren.', 'hds' ),
-					),
-					array(
-						'q' => __( 'Kunnen jullie buiten kantooruren werken?', 'hds' ),
-						'a' => __( 'Ja. Wij kunnen werkzaamheden uitvoeren buiten uw openingstijden, zodat u er geen hinder van ondervindt.', 'hds' ),
-					),
-					array(
-						'q' => __( 'Kan ik vrijblijvend een offerte aanvragen?', 'hds' ),
-						'a' => __( 'Ja. Wij maken graag een offerte op maat, zonder verplichtingen. Bespreek uw wensen met ons, dan denken wij graag mee.', 'hds' ),
-					),
-				);
+				$faq_items = array_map( static function ( $item ) {
+					return [ 'q' => $item['title'], 'a' => $item['description'] ];
+				}, hds_about_content_pairs( 'quality_faq' ) );
 
 				foreach ( $faq_items as $faq_item ) :
 					?>
@@ -281,8 +262,8 @@ get_header();
 
 	<?php
 	echo hds_cta_section( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		__( 'Samen werken aan een schoon en verzorgd resultaat', 'hds' ),
-		__( 'Vraag vrijblijvend een offerte aan en bespreek uw wensen met een vast aanspreekpunt.', 'hds' ),
+		hds_about_content( 'quality_cta_heading' ),
+		hds_about_content( 'quality_cta_text' ),
 		__( 'Offerte aanvragen', 'hds' ),
 		home_url( '/offerte-aanvragen/' )
 	);
