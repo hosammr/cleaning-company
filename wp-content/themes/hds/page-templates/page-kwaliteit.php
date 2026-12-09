@@ -23,7 +23,7 @@ get_header();
 
 	<?php
 	$hero_title     = get_the_title();
-	$hero_subtitle  = hds_about_content( 'quality_safety_text' );
+	$hero_subtitle  = hds_about_content( 'quality_hero_subtitle' );
 	$hero_image_id  = (int) get_post_meta( get_the_ID(), 'hds_hero_image', true );
 	$hero_image_url = $hero_image_id ? wp_get_attachment_image_url( $hero_image_id, 'hds-hero' ) : '';
 	$hero_image_alt = __( 'Zorgvuldig en veilig schoonmaken door Hamdoun Schoonmaak', 'hds' );
