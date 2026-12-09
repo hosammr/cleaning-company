@@ -1,6 +1,15 @@
 name: PHP Validation
 
 on:
+  push:
+    branches:
+      - feature/hds-content-manager
+    paths:
+      - 'wp-content/themes/hds/**/*.php'
+      - 'composer.json'
+      - 'composer.lock'
+      - 'phpcs.xml'
+      - '.github/workflows/php-validation.yml'
   pull_request:
     branches:
       - staging
