@@ -1,0 +1,104 @@
+name: PHP Validation
+
+on:
+  pull_request:
+    branches:
+      - staging
+    paths:
+      - 'wp-content/themes/hds/**/*.php'
+      - 'composer.json'
+      - 'composer.lock'
+      - 'phpcs.xml'
+      - '.github/workflows/php-validation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  php-validation:
+    name: PHP Syntax & PHPCS
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+
+      - name: Check PHP syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -d '' PHP_FILES < <(find wp-content/themes/hds -type f -name '*.php' -print0)
+          if [[ ${#PHP_FILES[@]} -eq 0 ]]; then
+            echo "No PHP files found."
+            exit 1
+          fi
+          for file in "${PHP_FILES[@]}"; do
+            php -l "$file"
+          done
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Run PHPCS on changed PHP files
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          mapfile -t CHANGED_PHP < <(
+            git diff --name-only --diff-filter=d "${BASE_SHA}...${HEAD_SHA}" -- 'wp-content/themes/hds/*.php' 'wp-content/themes/hds/**/*.php'
+          )
+
+          if [[ ${#CHANGED_PHP[@]} -eq 0 ]]; then
+            echo "No changed theme PHP files; PHPCS skipped."
+            exit 0
+          fi
+
+          printf 'Checking changed PHP files:\n'
+          printf '  %s\n' "${CHANGED_PHP[@]}"
+
+          set +e
+          vendor/bin/phpcs-changed \
+            --git \
+            --git-base "${BASE_SHA}" \
+            --no-batch \
+            --standard=phpcs.xml \
+            --report=json \
+            "${CHANGED_PHP[@]}" > "$RUNNER_TEMP/phpcs-changed.json"
+          PHPCS_EXIT=$?
+          set -e
+
+          cat "$RUNNER_TEMP/phpcs-changed.json"
+
+          if [[ "$PHPCS_EXIT" -gt 1 ]]; then
+            echo "phpcs-changed failed with exit code $PHPCS_EXIT."
+            exit "$PHPCS_EXIT"
+          fi
+
+          php -r '
+            $data = json_decode( file_get_contents( $argv[1] ), true );
+            if ( ! is_array( $data ) ) {
+              fwrite( STDERR, "Invalid PHPCS JSON output.\n" );
+              exit( 2 );
+            }
+            $errors = (int) ( $data["totals"]["errors"] ?? 0 );
+            if ( $errors > 0 ) {
+              fwrite( STDERR, "New PHPCS errors found: {$errors}\n" );
+              exit( 1 );
+            }
+            $warnings = (int) ( $data["totals"]["warnings"] ?? 0 );
+            if ( $warnings > 0 ) {
+              echo "New PHPCS warnings found: {$warnings} (non-blocking).\n";
+            } else {
+              echo "No new PHPCS errors or warnings.\n";
+            }
+          ' "$RUNNER_TEMP/phpcs-changed.json"
