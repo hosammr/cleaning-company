@@ -168,7 +168,6 @@ get_header();
 		array_map( static function ( $item ) {
 				return [ 'title' => $item['title'], 'description' => $item['description'] ];
 			}, hds_about_content_pairs( 'quality_process' ) )
-		)
 	);
 	?>
 
@@ -193,7 +192,7 @@ get_header();
 				$verwachtingen = array_map( static function ( $item, $index ) {
 					$icons = [ 'phone', 'check', 'shield' ];
 					return [ 'title' => $item['title'], 'desc' => $item['description'], 'icon' => $icons[ $index ] ?? 'check' ];
-				}, hds_about_content_pairs( 'quality_expectations' ), array_keys( hds_about_content_pairs( 'quality_expectations' ) ) );;
+				}, hds_about_content_pairs( 'quality_expectations' ), array_keys( hds_about_content_pairs( 'quality_expectations' ) ) );
 
 				foreach ( $verwachtingen as $verwachting ) :
 					echo hds_usp_card( $verwachting['title'], $verwachting['desc'], hds_svg_icon( $verwachting['icon'], 22 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
