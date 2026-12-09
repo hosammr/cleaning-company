@@ -474,5 +474,33 @@ function hds_get_default_intro_benefits(): array {
  */
 function hds_get_service( string $slug ): ?array {
 	$services = hds_get_services();
-	return $services[ $slug ] ?? null;
+
+	if ( ! isset( $services[ $slug ] ) ) {
+		return null;
+	}
+
+	$service   = $services[ $slug ];
+	$overrides = get_option( 'hds_service_content_overrides', [] );
+
+	if ( ! is_array( $overrides ) || empty( $overrides[ $slug ] ) || ! is_array( $overrides[ $slug ] ) ) {
+		return $service;
+	}
+
+	$override = $overrides[ $slug ];
+
+	foreach ( [ 'title', 'subtitle', 'eyebrow', 'checklist', 'industries', 'faq', 'seo_title', 'seo_description' ] as $key ) {
+		if ( array_key_exists( $key, $override ) ) {
+			$service[ $key ] = $override[ $key ];
+		}
+	}
+
+	if ( isset( $override['intro'] ) && is_array( $override['intro'] ) ) {
+		foreach ( [ 'eyebrow', 'title', 'intro_text', 'paragraphs', 'benefits' ] as $key ) {
+			if ( array_key_exists( $key, $override['intro'] ) ) {
+				$service['intro'][ $key ] = $override['intro'][ $key ];
+			}
+		}
+	}
+
+	return $service;
 }
