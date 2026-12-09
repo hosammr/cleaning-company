@@ -140,6 +140,7 @@ require_once HDS_DIR . '/inc/custom-fields.php';
 require_once HDS_DIR . '/inc/customizer.php';
 require_once HDS_DIR . '/inc/content-manager.php';
 require_once HDS_DIR . '/inc/content-manager-services.php';
+require_once HDS_DIR . '/inc/content-manager-home.php';
 require_once HDS_DIR . '/inc/content-models.php';
 require_once HDS_DIR . '/inc/editor-config.php';
 require_once HDS_DIR . '/inc/meta-panels.php';
