@@ -171,7 +171,8 @@ function hds_allowed_blocks_filter( $allowed, $context ): array|bool {
 
 	// Editors may change copy and media, but cannot insert layout or structural
 	// blocks that would let them redesign page sections.
-	if ( current_user_can( 'editor' ) || ( $editor_role = get_role( 'editor' ) ) && current_user_can( 'edit_hds_content' ) && ! current_user_can( 'manage_options' ) ) {
+	$current_user = wp_get_current_user();
+	if ( in_array( 'editor', (array) $current_user->roles, true ) ) {
 		return [
 			'core/paragraph',
 			'core/heading',
