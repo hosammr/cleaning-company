@@ -20,8 +20,44 @@ if ( ! defined( 'ABSPATH' ) ) {
 function hds_content_manager_grant_capabilities(): void {
 	foreach ( [ 'administrator', 'editor' ] as $role_name ) {
 		$role = get_role( $role_name );
-		if ( $role && ! $role->has_cap( 'edit_hds_content' ) ) {
+		if ( ! $role ) {
+			continue;
+		}
+
+		if ( ! $role->has_cap( 'edit_hds_content' ) ) {
 			$role->add_cap( 'edit_hds_content' );
+		}
+
+		// Keep the Editor focused on content. These capabilities are not
+		// needed for HDS content editing and must never be granted to Editor.
+		if ( 'editor' === $role_name ) {
+			$restricted_caps = [
+				'manage_options',
+				'edit_theme_options',
+				'switch_themes',
+				'edit_themes',
+				'edit_plugins',
+				'edit_files',
+				'install_plugins',
+				'activate_plugins',
+				'update_plugins',
+				'delete_plugins',
+				'install_themes',
+				'update_themes',
+				'delete_themes',
+				'list_users',
+				'create_users',
+				'edit_users',
+				'delete_users',
+				'promote_users',
+				'unfiltered_html',
+			];
+
+			foreach ( $restricted_caps as $cap ) {
+				if ( $role->has_cap( $cap ) ) {
+					$role->remove_cap( $cap );
+				}
+			}
 		}
 	}
 }
