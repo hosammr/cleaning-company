@@ -164,8 +164,33 @@ function hds_allowed_blocks_filter( $allowed, $context ): array|bool {
 
 	$post_type = $context->post->post_type;
 
+	// Keep the existing curated content models for the custom post types.
 	if ( in_array( $post_type, [ 'hds_testimonial', 'hds_vacancy' ], true ) ) {
 		return hds_get_allowed_blocks_for_post_type( $post_type );
+	}
+
+	// Editors may change copy and media, but cannot insert layout or structural
+	// blocks that would let them redesign page sections.
+	if ( current_user_can( 'editor' ) || ( $editor_role = get_role( 'editor' ) ) && current_user_can( 'edit_hds_content' ) && ! current_user_can( 'manage_options' ) ) {
+		return [
+			'core/paragraph',
+			'core/heading',
+			'core/list',
+			'core/list-item',
+			'core/quote',
+			'core/image',
+			'core/gallery',
+			'core/video',
+			'core/file',
+			'core/separator',
+			'core/button',
+			'core/buttons',
+			'hds/service-card',
+			'hds/testimonial',
+			'hds/job-listing',
+			'hds/contact-info',
+			'hds/client-logos',
+		];
 	}
 
 	return true;
