@@ -230,7 +230,7 @@ get_header();
 		if ( '' === $hero_subtitle ) {
 			$hero_subtitle = __( 'Stel uw vraag, maak een afspraak of vraag een vrijblijvende offerte aan.', 'hds' );
 		}
-		$hero_cta_text = __( 'Offerte aanvragen', 'hds' );
+		$hero_cta_text = hds_contact_content( 'contact_cta_button' );
 		$hero_cta_url  = home_url( '/offerte-aanvragen/' );
 	}
 
@@ -258,26 +258,26 @@ get_header();
 	<section class="hds-usp-section" aria-labelledby="contact-info-heading">
 		<div class="container">
 			<header class="hds-usp-header">
-				<h2 id="contact-info-heading"><?php esc_html_e( 'Contactgegevens', 'hds' ); ?></h2>
+				<h2 id="contact-info-heading"><?php echo esc_html( hds_contact_content( 'contact_info_heading' ) ); ?></h2>
 			</header>
 			<div class="hds-usp-grid">
 				<article class="hds-card hds-usp-card">
 					<h3 class="hds-usp-card__title">
 						<?php echo hds_svg_icon( 'phone', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						<?php esc_html_e( 'Telefoon', 'hds' ); ?>
+						<?php echo esc_html( hds_contact_content( 'contact_phone_heading' ) ); ?>
 					</h3>
 					<ul class="hds-contact-phone">
 						<li class="hds-contact-phone__item">
 							<span class="hds-contact-phone__icon" aria-hidden="true"><?php echo hds_svg_icon( 'smartphone', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 							<span class="hds-contact-phone__meta">
-								<span class="hds-contact-phone__label"><?php esc_html_e( 'Mobiel', 'hds' ); ?></span>
+								<span class="hds-contact-phone__label"><?php echo esc_html( hds_contact_content( 'contact_mobile_label' ) ); ?></span>
 								<?php echo hds_get_phone_link( '', array( 'class' => 'hds-contact-phone__number' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							</span>
 						</li>
 						<li class="hds-contact-phone__item">
 							<span class="hds-contact-phone__icon" aria-hidden="true"><?php echo hds_svg_icon( 'phone', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 							<span class="hds-contact-phone__meta">
-								<span class="hds-contact-phone__label"><?php esc_html_e( 'Vaste lijn', 'hds' ); ?></span>
+								<span class="hds-contact-phone__label"><?php echo esc_html( hds_contact_content( 'contact_landline_label' ) ); ?></span>
 								<?php echo hds_get_phone_link( hds_get_phone_secondary(), array( 'class' => 'hds-contact-phone__number' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							</span>
 						</li>
@@ -286,7 +286,7 @@ get_header();
 				<article class="hds-card hds-usp-card">
 					<h3 class="hds-usp-card__title">
 						<?php echo hds_svg_icon( 'mail', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						<?php esc_html_e( 'E-mailadres', 'hds' ); ?>
+						<?php echo esc_html( hds_contact_content( 'contact_email_heading' ) ); ?>
 					</h3>
 					<?php echo hds_get_email_link( '', '', array( 'class' => 'hds-contact-email' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
@@ -309,7 +309,7 @@ get_header();
 							'tiktok'    => '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>',
 						];
 						?>
-					<p class="hds-contact-social__title"><?php esc_html_e( 'Volg Hamdoun Schoonmaak', 'hds' ); ?></p>
+					<p class="hds-contact-social__title"><?php echo esc_html( hds_contact_content( 'contact_social_heading' ) ); ?></p>
 					<ul class="hds-contact-social">
 						<?php foreach ( $contact_socials as $network => $social_url ) : ?>
 							<li class="hds-contact-social__item">
@@ -323,7 +323,7 @@ get_header();
 				</article>
 				<?php if ( hds_get_address() || hds_get_postal_city() ) : ?>
 				<article class="hds-card hds-usp-card">
-					<h3 class="hds-usp-card__title"><?php esc_html_e( 'Adres', 'hds' ); ?></h3>
+					<h3 class="hds-usp-card__title"><?php echo esc_html( hds_contact_content( 'contact_address_heading' ) ); ?></h3>
 					<p class="hds-usp-card__desc">
 						<?php if ( hds_get_address() ) : ?>
 							<?php echo esc_html( hds_get_address() ); ?><br>
@@ -337,7 +337,7 @@ get_header();
 			<div class="hds-contact-hours-panel">
 				<h3 class="hds-contact-hours-panel__title">
 					<?php echo hds_svg_icon( 'clock', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					<?php esc_html_e( 'Telefonische bereikbaarheid', 'hds' ); ?>
+					<?php echo esc_html( hds_contact_content( 'contact_hours_heading' ) ); ?>
 				</h3>
 				<?php
 				$hours_rows = [];
@@ -386,14 +386,14 @@ get_header();
 							<?php if ( 'sollicitatie' === $hds_form_mode ) : ?>
 								<?php esc_html_e( 'Solliciteren', 'hds' ); ?>
 							<?php else : ?>
-								<?php esc_html_e( 'Stuur ons een bericht', 'hds' ); ?>
+								<?php echo esc_html( hds_contact_content( 'contact_form_heading' ) ); ?>
 							<?php endif; ?>
 						</h2>
 					</header>
 
 					<?php if ( 'sollicitatie' !== $hds_form_mode ) : ?>
 						<p class="hds-contact-form-intro">
-							<?php esc_html_e( 'Vul het formulier in en wij nemen zo snel mogelijk contact met u op. Velden met een * zijn verplicht.', 'hds' ); ?>
+							<?php echo esc_html( hds_contact_content( 'contact_form_intro' ) ); ?>
 						</p>
 					<?php endif; ?>
 
@@ -635,8 +635,8 @@ get_header();
 
 				<aside class="contact-info-column" role="complementary">
 					<div class="contact-info-block">
-						<h3><?php esc_html_e( 'Direct contact', 'hds' ); ?></h3>
-						<p><?php esc_html_e( 'Heeft u een vraag of wilt u direct een afspraak maken?', 'hds' ); ?></p>
+						<h3><?php echo esc_html( hds_contact_content( 'contact_direct_heading' ) ); ?></h3>
+						<p><?php echo esc_html( hds_contact_content( 'contact_direct_text' ) ); ?></p>
 						<ul class="contact-info-actions">
 							<li class="contact-info-actions__item">
 								<a href="<?php echo esc_url( 'tel:' . hds_get_phone_intl( hds_get_phone() ) ); ?>" class="contact-info-actions__link contact-info-actions__link--phone btn btn--primary" aria-label="<?php echo esc_attr( sprintf( __( 'Bel %s', 'hds' ), hds_format_phone( hds_get_phone() ) ) ); ?>">
@@ -661,18 +661,18 @@ get_header();
 	<section class="hds-usp-section" aria-labelledby="contact-service-area-heading">
 		<div class="container">
 			<header class="hds-usp-header">
-				<h2 id="contact-service-area-heading"><?php esc_html_e( 'Werkgebied', 'hds' ); ?></h2>
+				<h2 id="contact-service-area-heading"><?php echo esc_html( hds_contact_content( 'contact_area_heading' ) ); ?></h2>
 			</header>
 			<p class="contact-service-area-text">
-				<?php esc_html_e( 'Wij zijn werkzaam in de hele provincie Groningen. Ons team staat voor u klaar. Ook voor spoedklussen of grote projecten kunt u contact met ons opnemen.', 'hds' ); ?>
+				<?php echo esc_html( hds_contact_content( 'contact_area_text' ) ); ?>
 			</p>
 		</div>
 	</section>
 
 	<?php
 	echo hds_cta_section(
-		__( 'Klaar om samen te werken?', 'hds' ),
-		__( 'Vraag vandaag nog een vrijblijvende offerte aan.', 'hds' ),
+		hds_contact_content( 'contact_cta_heading' ),
+		hds_contact_content( 'contact_cta_text' ),
 		__( 'Offerte aanvragen', 'hds' ),
 		home_url( '/offerte-aanvragen/' )
 	);
