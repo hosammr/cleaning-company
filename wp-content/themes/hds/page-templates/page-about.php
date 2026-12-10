@@ -79,15 +79,20 @@ function hds_get_about_sections( string $slug ): array {
 	if ( function_exists( 'hds_about_content_pairs' ) ) {
 		if ( 'over-hds' === $slug ) {
 			$sections['over-hds'][0]['heading'] = hds_about_content( 'over_mission_heading' );
-			$sections['over-hds'][0]['items'] = hds_about_content_lines( 'over_mission' );
+			$sections['over-hds'][0]['items']   = hds_about_content_lines( 'over_mission' );
 			$sections['over-hds'][1]['heading'] = hds_about_content( 'over_values_heading' );
-			$sections['over-hds'][1]['items'] = array_map( static function ( $item, $index ) use ( $sections ) {
-				$icons = [ 'shield', 'award', 'refresh', 'leaf' ];
-				$item['icon'] = $icons[ $index ] ?? 'check';
-				return $item;
-			}, hds_about_content_pairs( 'over_values' ), array_keys( hds_about_content_pairs( 'over_values' ) ) );
+			$value_items = hds_about_content_pairs( 'over_values' );
+			$value_icons = [ 'shield', 'award', 'refresh', 'leaf' ];
+			$sections['over-hds'][1]['items'] = array_map(
+				static function ( $item, $index ) use ( $value_icons ) {
+					$item['icon'] = $value_icons[ $index ] ?? 'check';
+					return $item;
+				},
+				$value_items,
+				array_keys( $value_items )
+			);
 			$sections['over-hds'][2]['heading'] = hds_about_content( 'over_why_heading' );
-			$sections['over-hds'][2]['items'] = hds_about_content_pairs( 'over_why' );
+			$sections['over-hds'][2]['items']   = hds_about_content_pairs( 'over_why' );
 		}
 		if ( 'kwaliteit-en-veiligheid' === $slug ) {
 			$sections['kwaliteit-en-veiligheid'][0]['heading'] = hds_about_content( 'quality_safety_heading' );
