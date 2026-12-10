@@ -89,31 +89,15 @@ jobs:
         run: |
           set -euo pipefail
           set +e
-          vendor/bin/phpcs --standard=phpcs.xml --report=json > "$RUNNER_TEMP/phpcs-full.json"
+          vendor/bin/phpcs --standard=phpcs.xml --report=summary > "$RUNNER_TEMP/phpcs-full.txt" 2>&1
           PHPCS_EXIT=$?
           set -e
-          php -r '
-            $data = json_decode( file_get_contents( $argv[1] ), true );
-            if ( ! is_array( $data ) ) {
-              fwrite( STDERR, "Could not parse full-theme PHPCS JSON output.\n" );
-              exit( 2 );
-            }
-            $totals = $data["totals"] ?? [];
-            printf(
-              "Full-theme PHPCS totals: %d errors, %d warnings.\n",
-              (int) ( $totals["errors"] ?? 0 ),
-              (int) ( $totals["warnings"] ?? 0 )
-            );
-            foreach ( $data["files"] ?? [] as $file => $details ) {
-              $errors = (int) ( $details["errors"] ?? 0 );
-              $warnings = (int) ( $details["warnings"] ?? 0 );
-              if ( $errors > 0 || $warnings > 0 ) {
-                printf( "%s: %d errors, %d warnings.\n", $file, $errors, $warnings );
-              }
-            }
-            exit( (int) ( $totals["errors"] ?? 0 ) > 0 ? 1 : 0 );
-          ' "$RUNNER_TEMP/phpcs-full.json"
+          cat "$RUNNER_TEMP/phpcs-full.txt"
           if [[ "$PHPCS_EXIT" -gt 1 ]]; then
             echo "PHPCS exited unexpectedly with code $PHPCS_EXIT."
             exit "$PHPCS_EXIT"
+          fi
+          if [[ "$PHPCS_EXIT" -eq 1 ]]; then
+            echo "Full-theme PHPCS found coding-standard violations."
+            exit 1
           fi
