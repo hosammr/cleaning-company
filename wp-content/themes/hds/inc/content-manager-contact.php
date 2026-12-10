@@ -10,23 +10,91 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function hds_contact_content_fields(): array {
 	return [
-		'contact_info_heading' => [ 'label' => 'Contactgegevens', 'default' => 'Contactgegevens', 'type' => 'text' ],
-		'contact_phone_heading' => [ 'label' => 'Telefoonkaart', 'default' => 'Telefoon', 'type' => 'text' ],
-		'contact_mobile_label' => [ 'label' => 'Mobiel', 'default' => 'Mobiel', 'type' => 'text' ],
-		'contact_landline_label' => [ 'label' => 'Vaste lijn', 'default' => 'Vaste lijn', 'type' => 'text' ],
-		'contact_email_heading' => [ 'label' => 'E-mailadres kaart', 'default' => 'E-mailadres', 'type' => 'text' ],
-		'contact_social_heading' => [ 'label' => 'Social media kop', 'default' => 'Volg Hamdoun Schoonmaak', 'type' => 'text' ],
-		'contact_address_heading' => [ 'label' => 'Adres kaart', 'default' => 'Adres', 'type' => 'text' ],
-		'contact_hours_heading' => [ 'label' => 'Bereikbaarheid kop', 'default' => 'Telefonische bereikbaarheid', 'type' => 'text' ],
-		'contact_form_heading' => [ 'label' => 'Formulier kop', 'default' => 'Stuur ons een bericht', 'type' => 'text' ],
-		'contact_form_intro' => [ 'label' => 'Formulier introductie', 'default' => 'Vul het formulier in en wij nemen zo snel mogelijk contact met u op. Velden met een * zijn verplicht.', 'type' => 'textarea' ],
-		'contact_direct_heading' => [ 'label' => 'Direct contact kop', 'default' => 'Direct contact', 'type' => 'text' ],
-		'contact_direct_text' => [ 'label' => 'Direct contact tekst', 'default' => 'Heeft u een vraag of wilt u direct een afspraak maken?', 'type' => 'textarea' ],
-		'contact_area_heading' => [ 'label' => 'Werkgebied kop', 'default' => 'Werkgebied', 'type' => 'text' ],
-		'contact_area_text' => [ 'label' => 'Werkgebied tekst', 'default' => 'Wij zijn werkzaam in de hele provincie Groningen. Ons team staat voor u klaar. Ook voor spoedklussen of grote projecten kunt u contact met ons opnemen.', 'type' => 'textarea' ],
-		'contact_cta_heading' => [ 'label' => 'CTA kop', 'default' => 'Klaar om samen te werken?', 'type' => 'text' ],
-		'contact_cta_text' => [ 'label' => 'CTA tekst', 'default' => 'Vraag vandaag nog een vrijblijvende offerte aan.', 'type' => 'textarea' ],
-		'contact_cta_button' => [ 'label' => 'CTA knop', 'default' => 'Offerte aanvragen', 'type' => 'text' ],
+		'contact_info_heading'    => [
+			'label'   => 'Contactgegevens',
+			'default' => 'Contactgegevens',
+			'type'    => 'text',
+		],
+		'contact_phone_heading'   => [
+			'label'   => 'Telefoonkaart',
+			'default' => 'Telefoon',
+			'type'    => 'text',
+		],
+		'contact_mobile_label'    => [
+			'label'   => 'Mobiel',
+			'default' => 'Mobiel',
+			'type'    => 'text',
+		],
+		'contact_landline_label'  => [
+			'label'   => 'Vaste lijn',
+			'default' => 'Vaste lijn',
+			'type'    => 'text',
+		],
+		'contact_email_heading'   => [
+			'label'   => 'E-mailadres kaart',
+			'default' => 'E-mailadres',
+			'type'    => 'text',
+		],
+		'contact_social_heading'  => [
+			'label'   => 'Social media kop',
+			'default' => 'Volg Hamdoun Schoonmaak',
+			'type'    => 'text',
+		],
+		'contact_address_heading' => [
+			'label'   => 'Adres kaart',
+			'default' => 'Adres',
+			'type'    => 'text',
+		],
+		'contact_hours_heading'   => [
+			'label'   => 'Bereikbaarheid kop',
+			'default' => 'Telefonische bereikbaarheid',
+			'type'    => 'text',
+		],
+		'contact_form_heading'    => [
+			'label'   => 'Formulier kop',
+			'default' => 'Stuur ons een bericht',
+			'type'    => 'text',
+		],
+		'contact_form_intro'      => [
+			'label'   => 'Formulier introductie',
+			'default' => 'Vul het formulier in en wij nemen zo snel mogelijk contact met u op. Velden met een * zijn verplicht.',
+			'type'    => 'textarea',
+		],
+		'contact_direct_heading'  => [
+			'label'   => 'Direct contact kop',
+			'default' => 'Direct contact',
+			'type'    => 'text',
+		],
+		'contact_direct_text'     => [
+			'label'   => 'Direct contact tekst',
+			'default' => 'Heeft u een vraag of wilt u direct een afspraak maken?',
+			'type'    => 'textarea',
+		],
+		'contact_area_heading'    => [
+			'label'   => 'Werkgebied kop',
+			'default' => 'Werkgebied',
+			'type'    => 'text',
+		],
+		'contact_area_text'       => [
+			'label'   => 'Werkgebied tekst',
+			'default' => 'Wij zijn werkzaam in de hele provincie Groningen. Ons team staat voor u klaar. Ook voor spoedklussen of grote projecten kunt u contact met ons opnemen.',
+			'type'    => 'textarea',
+		],
+		'contact_cta_heading'     => [
+			'label'   => 'CTA kop',
+			'default' => 'Klaar om samen te werken?',
+			'type'    => 'text',
+		],
+		'contact_cta_text'        => [
+			'label'   => 'CTA tekst',
+			'default' => 'Vraag vandaag nog een vrijblijvende offerte aan.',
+			'type'    => 'textarea',
+		],
+		'contact_cta_button'      => [
+			'label'   => 'CTA knop',
+			'default' => 'Offerte aanvragen',
+			'type'    => 'text',
+		],
 	];
 }
 
@@ -57,7 +125,15 @@ function hds_contact_content_save(): void {
 		}
 		set_theme_mod( 'hds_' . $key, $value );
 	}
-	wp_safe_redirect( add_query_arg( [ 'page' => 'hds-contact-content', 'updated' => '1' ], admin_url( 'admin.php' ) ) );
+	wp_safe_redirect(
+		add_query_arg(
+			[
+				'page'    => 'hds-contact-content',
+				'updated' => '1',
+			],
+			admin_url( 'admin.php' )
+		)
+	);
 	exit;
 }
 add_action( 'admin_init', 'hds_contact_content_save' );
@@ -82,7 +158,10 @@ function hds_contact_content_render(): void {
 			<?php wp_nonce_field( 'hds_contact_content_save', 'hds_contact_content_nonce' ); ?>
 			<input type="hidden" name="hds_contact_content_action" value="save">
 			<table class="form-table" role="presentation"><tbody>
-			<?php foreach ( hds_contact_content_fields() as $key => $field ) : $value = get_theme_mod( 'hds_' . $key, $field['default'] ); ?>
+			<?php
+			foreach ( hds_contact_content_fields() as $key => $field ) :
+				$value = get_theme_mod( 'hds_' . $key, $field['default'] );
+				?>
 				<tr><th scope="row"><label for="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $field['label'] ); ?></label></th><td>
 				<?php if ( 'textarea' === $field['type'] ) : ?>
 					<textarea class="large-text" rows="4" id="<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $key ); ?>"><?php echo esc_textarea( (string) $value ); ?></textarea>
