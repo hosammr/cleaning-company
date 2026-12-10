@@ -84,6 +84,24 @@ jobs:
             php -l "$file"
           done < <(find wp-content/themes/hds -type f -name '*.php' -print0)
 
+      - name: Report remaining PHPCS findings in the three formatted files
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          vendor/bin/phpcs --standard=phpcs.xml --report=full \
+            wp-content/themes/hds/inc/content-manager-about.php \
+            wp-content/themes/hds/inc/content-manager-home.php \
+            wp-content/themes/hds/inc/content-manager-contact.php \
+            > "$RUNNER_TEMP/phpcs-three-files.txt" 2>&1
+          PHPCS_EXIT=$?
+          set -e
+          cat "$RUNNER_TEMP/phpcs-three-files.txt"
+          if [[ "$PHPCS_EXIT" -gt 2 ]]; then
+            echo "Targeted PHPCS exited unexpectedly with code $PHPCS_EXIT."
+            exit "$PHPCS_EXIT"
+          fi
+
       - name: Run full-theme PHPCS and report totals
         shell: bash
         run: |
@@ -93,11 +111,11 @@ jobs:
           PHPCS_EXIT=$?
           set -e
           cat "$RUNNER_TEMP/phpcs-full.txt"
-          if [[ "$PHPCS_EXIT" -gt 1 ]]; then
+          if [[ "$PHPCS_EXIT" -gt 2 ]]; then
             echo "PHPCS exited unexpectedly with code $PHPCS_EXIT."
             exit "$PHPCS_EXIT"
           fi
-          if [[ "$PHPCS_EXIT" -eq 1 ]]; then
-            echo "Full-theme PHPCS found coding-standard violations."
+          if [[ "$PHPCS_EXIT" -ne 0 ]]; then
+            echo "Full-theme PHPCS found coding-standard violations (exit code $PHPCS_EXIT)."
             exit 1
           fi
