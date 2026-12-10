@@ -90,6 +90,9 @@ add_action( 'init', 'hds_register_custom_blocks' );
 
 /**
  * Get block attribute definitions.
+ *
+ * @param string $block Block name.
+ * @return array
  */
 function hds_get_block_attributes( string $block ): array {
 	$attributes = [
@@ -168,6 +171,11 @@ function hds_get_block_attributes( string $block ): array {
 
 /**
  * Render hds/service-card block.
+ *
+ * @param array    $attributes Block attributes.
+ * @param string   $content    Saved block content.
+ * @param \WP_Block $block     Block instance.
+ * @return string
  */
 function hds_render_service_card( array $attributes, string $content, \WP_Block $block ): string {
 	$page_id = $attributes['pageId'] ?? 0;
@@ -176,7 +184,7 @@ function hds_render_service_card( array $attributes, string $content, \WP_Block 
 	}
 
 	$post = get_post( $page_id );
-	if ( ! $post || $post->post_type !== 'page' ) {
+	if ( ! $post || 'page' !== $post->post_type ) {
 		return '';
 	}
 
@@ -187,6 +195,11 @@ function hds_render_service_card( array $attributes, string $content, \WP_Block 
 
 /**
  * Render hds/testimonial block.
+ *
+ * @param array     $attributes Block attributes.
+ * @param string    $content    Saved block content.
+ * @param \WP_Block $block     Block instance.
+ * @return string
  */
 function hds_render_testimonial( array $attributes, string $content, \WP_Block $block ): string {
 	$count = $attributes['count'] ?? 3;
@@ -227,7 +240,13 @@ function hds_render_testimonial( array $attributes, string $content, \WP_Block $
 				</p>
 				<footer class="hds-testimonial-card__footer">
 					<cite class="hds-testimonial-card__author">
-						<?php echo esc_html( get_post_meta( get_the_ID(), 'hds_author_name', true ) ?: get_the_title() ); ?>
+						<?php
+					$author_name = get_post_meta( get_the_ID(), 'hds_author_name', true );
+					if ( '' === $author_name ) {
+						$author_name = get_the_title();
+					}
+					echo esc_html( $author_name );
+					?>
 					</cite>
 					<?php
 					$company = get_post_meta( get_the_ID(), 'hds_company_name', true );
@@ -236,6 +255,7 @@ function hds_render_testimonial( array $attributes, string $content, \WP_Block $
 						<span class="hds-testimonial-card__company"><?php echo esc_html( $company ); ?></span>
 					<?php endif; ?>
 					<?php if ( $attributes['showRating'] ?? true ) : ?>
+						<?php /* translators: %d: number of stars out of five. */ ?>
 						<div class="hds-testimonial-card__rating" aria-label="<?php printf( esc_attr__( '%d van 5 sterren', 'hds' ), (int) get_post_meta( get_the_ID(), 'hds_star_rating', true ) ); ?>">
 							<?php
 							$rating = (int) get_post_meta( get_the_ID(), 'hds_star_rating', true );
@@ -256,6 +276,11 @@ function hds_render_testimonial( array $attributes, string $content, \WP_Block $
 
 /**
  * Render hds/job-listing block.
+ *
+ * @param array     $attributes Block attributes.
+ * @param string    $content    Saved block content.
+ * @param \WP_Block $block     Block instance.
+ * @return string
  */
 function hds_render_job_listing( array $attributes, string $content, \WP_Block $block ): string {
 	$count = $attributes['count'] ?? 5;
@@ -360,6 +385,11 @@ function hds_render_job_listing( array $attributes, string $content, \WP_Block $
 
 /**
  * Render hds/contact-info block.
+ *
+ * @param array     $attributes Block attributes.
+ * @param string    $content    Saved block content.
+ * @param \WP_Block $block     Block instance.
+ * @return string
  */
 function hds_render_contact_info( array $attributes, string $content, \WP_Block $block ): string {
 	$show_phone   = $attributes['showPhone'] ?? true;
@@ -445,9 +475,9 @@ function hds_render_contact_info( array $attributes, string $content, \WP_Block 
  *
  * @param array    $attributes Block attributes.
  * @param string   $content    Saved block content.
- * @param WP_Block $block    Block instance.
+ * @param \WP_Block|null $block Block instance.
  */
-function hds_render_client_logos( array $attributes = array(), string $content = '', \WP_Block $block = null ): string {
+function hds_render_client_logos( array $attributes = array(), string $content = '', ?\WP_Block $block = null ): string {
 	$variant = $attributes['variant'] ?? 'grid';
 
 	$clients = array(
