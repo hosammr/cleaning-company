@@ -198,12 +198,18 @@ function hds_content_manager_render_services_page(): void {
 
 		<nav class="nav-tab-wrapper" aria-label="<?php esc_attr_e( 'Diensten', 'hds' ); ?>">
 			<?php foreach ( $services as $service_slug => $service_data ) : ?>
-				<a
-					class="nav-tab<?php echo $slug === $service_slug ? ' nav-tab-active' : ''; ?>"
-					href="<?php echo esc_url( add_query_arg( [
+				<?php
+				$service_url = add_query_arg(
+					[
 						'page'    => 'hds-content-services',
 						'service' => $service_slug,
-					], admin_url( 'admin.php' ) ) ); ?>"
+					],
+					admin_url( 'admin.php' )
+				);
+				?>
+				<a
+					class="nav-tab<?php echo $slug === $service_slug ? ' nav-tab-active' : ''; ?>"
+					href="<?php echo esc_url( $service_url ); ?>"
 				><?php echo esc_html( $service_data['title'] ); ?></a>
 			<?php endforeach; ?>
 		</nav>
