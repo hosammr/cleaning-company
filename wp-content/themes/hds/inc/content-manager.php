@@ -165,7 +165,7 @@ function hds_content_manager_save_company_details(): void {
 	check_admin_referer( 'hds_save_company_details', 'hds_company_details_nonce' );
 
 	foreach ( hds_content_manager_company_fields() as $key => $field ) {
-		$value = isset( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : '';
+		$value = isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ? sanitize_textarea_field( wp_unslash( $_POST[ $key ] ) ) : '';
 
 		if ( 'textarea' === $field['type'] ) {
 			$value = sanitize_textarea_field( $value );
