@@ -4,10 +4,16 @@
  *
  * @package HDS
  */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Get the editable contact page field definitions.
+ *
+ * @return array<string, array<string, string>> Field definitions.
+ */
 function hds_contact_content_fields(): array {
 	return [
 		'contact_info_heading'    => [
@@ -98,6 +104,12 @@ function hds_contact_content_fields(): array {
 	];
 }
 
+/**
+ * Get a saved contact page content value.
+ *
+ * @param string $key Content field key.
+ * @return string Field value.
+ */
 function hds_contact_content( string $key ): string {
 	$fields = hds_contact_content_fields();
 	if ( ! isset( $fields[ $key ] ) ) {
@@ -107,6 +119,11 @@ function hds_contact_content( string $key ): string {
 	return '' !== trim( (string) $value ) ? (string) $value : $fields[ $key ]['default'];
 }
 
+/**
+ * Validate and save contact page content.
+ *
+ * @return void
+ */
 function hds_contact_content_save(): void {
 	if ( ! isset( $_POST['hds_contact_content_action'] ) || 'save' !== sanitize_key( wp_unslash( $_POST['hds_contact_content_action'] ) ) ) {
 		return;
@@ -138,11 +155,21 @@ function hds_contact_content_save(): void {
 }
 add_action( 'admin_init', 'hds_contact_content_save' );
 
+/**
+ * Register the contact page content management screen.
+ *
+ * @return void
+ */
 function hds_contact_content_menu(): void {
 	add_submenu_page( 'hds-content-manager', __( 'Contactpagina', 'hds' ), __( 'Contactpagina', 'hds' ), 'edit_hds_content', 'hds-contact-content', 'hds_contact_content_render' );
 }
 add_action( 'admin_menu', 'hds_contact_content_menu', 20 );
 
+/**
+ * Render the contact page content management screen.
+ *
+ * @return void
+ */
 function hds_contact_content_render(): void {
 	if ( ! current_user_can( 'edit_hds_content' ) ) {
 		wp_die( esc_html__( 'U heeft geen toegang tot deze pagina.', 'hds' ) );
