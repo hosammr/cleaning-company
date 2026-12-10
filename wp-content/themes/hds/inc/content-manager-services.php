@@ -53,8 +53,8 @@ function hds_content_manager_parse_faq( string $raw ): array {
 
 		if ( '' !== $question && '' !== $answer ) {
 			$items[] = [
-				'q' => $question,
-				'a' => $answer,
+				'q'          => $question,
+				'a'          => $answer,
 			];
 		}
 	}
@@ -128,7 +128,7 @@ function hds_content_manager_save_service(): void {
 		wp_die( esc_html__( 'De geselecteerde dienst bestaat niet.', 'hds' ) );
 	}
 
-	$base = $services[ $slug ];
+	$base      = $services[ $slug ];
 	$overrides = get_option( 'hds_service_content_overrides', [] );
 	if ( ! is_array( $overrides ) ) {
 		$overrides = [];
@@ -142,17 +142,17 @@ function hds_content_manager_save_service(): void {
 			'eyebrow'    => isset( $_POST['intro_eyebrow'] ) ? sanitize_text_field( wp_unslash( $_POST['intro_eyebrow'] ) ) : $base['intro']['eyebrow'],
 			'title'      => isset( $_POST['intro_title'] ) ? sanitize_text_field( wp_unslash( $_POST['intro_title'] ) ) : $base['intro']['title'],
 			'intro_text' => isset( $_POST['intro_text'] ) ? sanitize_textarea_field( wp_unslash( $_POST['intro_text'] ) ) : $base['intro']['intro_text'],
-			'paragraphs' => hds_content_manager_parse_lines( isset( $_POST['intro_paragraphs'] ) ? wp_unslash( $_POST['intro_paragraphs'] ) : '' ),
-			'benefits'   => hds_content_manager_parse_lines( isset( $_POST['intro_benefits'] ) ? wp_unslash( $_POST['intro_benefits'] ) : '' ),
+			'paragraphs' => hds_content_manager_parse_lines( isset( $_POST['intro_paragraphs'] ) && is_string( $_POST['intro_paragraphs'] ) ? sanitize_textarea_field( wp_unslash( $_POST['intro_paragraphs'] ) ) : '' ),
+			'benefits'   => hds_content_manager_parse_lines( isset( $_POST['intro_benefits'] ) && is_string( $_POST['intro_benefits'] ) ? sanitize_textarea_field( wp_unslash( $_POST['intro_benefits'] ) ) : '' ),
 		],
 		'checklist'       => array_map(
 			static function ( string $item ): array {
 				return [ 'text' => $item ];
 			},
-			hds_content_manager_parse_lines( isset( $_POST['service_checklist'] ) ? wp_unslash( $_POST['service_checklist'] ) : '' )
+			hds_content_manager_parse_lines( isset( $_POST['service_checklist'] ) && is_string( $_POST['service_checklist'] ) ? sanitize_textarea_field( wp_unslash( $_POST['service_checklist'] ) ) : '' )
 		),
-		'industries'      => hds_content_manager_parse_lines( isset( $_POST['service_industries'] ) ? wp_unslash( $_POST['service_industries'] ) : '' ),
-		'faq'             => hds_content_manager_parse_faq( isset( $_POST['service_faq'] ) ? wp_unslash( $_POST['service_faq'] ) : '' ),
+		'industries'      => hds_content_manager_parse_lines( isset( $_POST['service_industries'] ) && is_string( $_POST['service_industries'] ) ? sanitize_textarea_field( wp_unslash( $_POST['service_industries'] ) ) : '' ),
+		'faq'             => hds_content_manager_parse_faq( isset( $_POST['service_faq'] ) && is_string( $_POST['service_faq'] ) ? sanitize_textarea_field( wp_unslash( $_POST['service_faq'] ) ) : '' ),
 		'seo_title'       => isset( $_POST['service_seo_title'] ) ? sanitize_text_field( wp_unslash( $_POST['service_seo_title'] ) ) : $base['seo_title'],
 		'seo_description' => isset( $_POST['service_seo_description'] ) ? sanitize_textarea_field( wp_unslash( $_POST['service_seo_description'] ) ) : $base['seo_description'],
 	];
