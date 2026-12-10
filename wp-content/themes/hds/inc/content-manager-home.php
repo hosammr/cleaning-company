@@ -5,9 +5,16 @@
  *
  * @package HDS
  */
-if ( ! defined( 'ABSPATH' ) ) {
-	exit; }
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Get the editable homepage field definitions.
+ *
+ * @return array<string, array<string, string>> Field definitions.
+ */
 function hds_home_content_fields(): array {
 	return [
 		'trust_items'            => [
@@ -158,6 +165,12 @@ function hds_home_content_fields(): array {
 	];
 }
 
+/**
+ * Get a saved homepage content value.
+ *
+ * @param string $key Content field key.
+ * @return string Field value.
+ */
 function hds_home_content( string $key ): string {
 	$fields = hds_home_content_fields();
 	if ( ! isset( $fields[ $key ] ) ) {
@@ -167,6 +180,12 @@ function hds_home_content( string $key ): string {
 	return is_string( $value ) ? $value : $fields[ $key ]['default'];
 }
 
+/**
+ * Get non-empty lines from a homepage content field.
+ *
+ * @param string $key Content field key.
+ * @return array<int, string> Content lines.
+ */
 function hds_home_content_lines( string $key ): array {
 	return array_values(
 		array_filter(
@@ -178,6 +197,12 @@ function hds_home_content_lines( string $key ): array {
 	);
 }
 
+/**
+ * Parse paired title and description values for the homepage.
+ *
+ * @param string $key Content field key.
+ * @return array<int, array{title: string, desc: string}> Parsed items.
+ */
 function hds_home_content_pairs( string $key ): array {
 	$items = [];
 	foreach ( preg_split( '/\r\n|\r|\n/', hds_home_content( $key ) ) as $line ) {
@@ -192,11 +217,21 @@ function hds_home_content_pairs( string $key ): array {
 	return $items;
 }
 
+/**
+ * Register the homepage content management screen.
+ *
+ * @return void
+ */
 function hds_home_content_register_menu(): void {
 	add_submenu_page( 'hds-content-manager', __( 'Homepage beheren', 'hds' ), __( 'Homepage', 'hds' ), 'edit_hds_content', 'hds-content-home', 'hds_home_content_render_page' );
 }
 add_action( 'admin_menu', 'hds_home_content_register_menu' );
 
+/**
+ * Validate and save homepage content.
+ *
+ * @return void
+ */
 function hds_home_content_save(): void {
 	if ( ! isset( $_POST['hds_home_content_action'] ) || 'save_home_content' !== sanitize_key( wp_unslash( $_POST['hds_home_content_action'] ) ) ) {
 		return; }
@@ -227,6 +262,11 @@ function hds_home_content_save(): void {
 }
 add_action( 'admin_init', 'hds_home_content_save' );
 
+/**
+ * Render the homepage content management screen.
+ *
+ * @return void
+ */
 function hds_home_content_render_page(): void {
 	if ( ! current_user_can( 'edit_hds_content' ) ) {
 		wp_die( esc_html__( 'U heeft geen toegang tot deze pagina.', 'hds' ) ); }
