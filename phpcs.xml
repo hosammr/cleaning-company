@@ -39,7 +39,7 @@
 
   <rule ref="PHPCompatibilityWP"/>
 
-  <rule ref="WordPress.WP.Capabilities.Unknown">
+  <rule ref="WordPress.WP.Capabilities">
     <properties>
       <property name="custom_capabilities" type="array">
         <element value="edit_hds_content"/>
