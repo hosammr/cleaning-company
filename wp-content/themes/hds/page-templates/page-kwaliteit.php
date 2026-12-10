@@ -86,10 +86,19 @@ get_header();
 				);
 
 				if ( function_exists( 'hds_about_content_pairs' ) ) {
+					$principle_items = hds_about_content_pairs( 'quality_principles' );
 					$icons = [ 'award', 'check', 'refresh', 'shield' ];
-					$principes = array_map( static function ( $item, $index ) use ( $icons ) {
-						return [ 'title' => $item['title'], 'desc' => $item['description'], 'icon' => $icons[ $index ] ?? 'check' ];
-					}, hds_about_content_pairs( 'quality_principles' ), array_keys( hds_about_content_pairs( 'quality_principles' ) ) );
+					$principes = array_map(
+						static function ( $item, $index ) use ( $icons ) {
+							return [
+								'title' => $item['title'],
+								'desc'  => $item['description'],
+								'icon'  => $icons[ $index ] ?? 'check',
+							];
+						},
+						$principle_items,
+						array_keys( $principle_items )
+					);
 				}
 				foreach ( $principes as $principe ) :
 					echo hds_usp_card( $principe['title'], $principe['desc'], hds_svg_icon( $principe['icon'], 22 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -110,7 +119,9 @@ get_header();
 						<?php echo esc_html( hds_about_content( 'quality_safety_text' ) ); ?>
 					</p>
 					<ul class="kwaliteit-veilig__list">
-						<?php foreach ( hds_about_content_lines( 'quality_safety_list' ) as $safety_item ) : ?><li><?php echo esc_html( $safety_item ); ?></li><?php endforeach; ?>
+						<?php foreach ( hds_about_content_lines( 'quality_safety_list' ) as $safety_item ) : ?>
+							<li><?php echo esc_html( $safety_item ); ?></li>
+						<?php endforeach; ?>
 					</ul>
 					<p>
 						<a href="<?php echo esc_url( home_url( '/offerte-aanvragen/' ) ); ?>" class="btn btn--primary">
@@ -163,11 +174,19 @@ get_header();
 	?>
 
 	<?php
+	$process_items = hds_about_content_pairs( 'quality_process' );
+	$process_steps = array_map(
+		static function ( $item ) {
+			return [
+				'title'       => $item['title'],
+				'description' => $item['description'],
+			];
+		},
+		$process_items
+	);
 	echo hds_render_process_timeline( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		hds_about_content( 'quality_process_heading' ),
-		array_map( static function ( $item ) {
-				return [ 'title' => $item['title'], 'description' => $item['description'] ];
-			}, hds_about_content_pairs( 'quality_process' ) )
+		$process_steps
 	);
 	?>
 
@@ -189,10 +208,19 @@ get_header();
 			</header>
 			<div class="hds-usp-grid">
 				<?php
-				$verwachtingen = array_map( static function ( $item, $index ) {
-					$icons = [ 'phone', 'check', 'shield' ];
-					return [ 'title' => $item['title'], 'desc' => $item['description'], 'icon' => $icons[ $index ] ?? 'check' ];
-				}, hds_about_content_pairs( 'quality_expectations' ), array_keys( hds_about_content_pairs( 'quality_expectations' ) ) );
+				$expectation_items = hds_about_content_pairs( 'quality_expectations' );
+				$expectation_icons = [ 'phone', 'check', 'shield' ];
+				$verwachtingen = array_map(
+					static function ( $item, $index ) use ( $expectation_icons ) {
+						return [
+							'title' => $item['title'],
+							'desc'  => $item['description'],
+							'icon'  => $expectation_icons[ $index ] ?? 'check',
+						];
+					},
+					$expectation_items,
+					array_keys( $expectation_items )
+				);
 
 				foreach ( $verwachtingen as $verwachting ) :
 					echo hds_usp_card( $verwachting['title'], $verwachting['desc'], hds_svg_icon( $verwachting['icon'], 22 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -213,9 +241,15 @@ get_header();
 			</header>
 			<div class="hds-faq-list">
 				<?php
-				$faq_items = array_map( static function ( $item ) {
-					return [ 'q' => $item['title'], 'a' => $item['description'] ];
-				}, hds_about_content_pairs( 'quality_faq' ) );
+				$faq_items = array_map(
+					static function ( $item ) {
+						return [
+							'q' => $item['title'],
+							'a' => $item['description'],
+						];
+					},
+					hds_about_content_pairs( 'quality_faq' )
+				);
 
 				foreach ( $faq_items as $faq_item ) :
 					?>
