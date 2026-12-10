@@ -35,7 +35,7 @@ jobs:
         run: |
           set -euo pipefail
           set +e
-          vendor/bin/phpcs --standard=phpcs.xml --report=json > "$RUNNER_TEMP/phpcs-full.json"
+          vendor/bin/phpcs --standard=phpcs.xml --report=json > "$RUNNER_TEMP/phpcs-full.json" 2> "$RUNNER_TEMP/phpcs-stderr.txt"
           PHPCS_EXIT=$?
           set -e
           if [[ "$PHPCS_EXIT" -gt 2 ]]; then
@@ -45,6 +45,7 @@ jobs:
           php -r '
             $data = json_decode( file_get_contents( $argv[1] ), true );
             if ( ! is_array( $data ) ) {
+              fwrite( STDERR, file_get_contents( $argv[2] ) );
               fwrite( STDERR, "Could not parse PHPCS JSON report.\n" );
               exit( 2 );
             }
@@ -69,4 +70,4 @@ jobs:
               }
             }
             exit( 0 );
-          ' "$RUNNER_TEMP/phpcs-full.json"
+          ' "$RUNNER_TEMP/phpcs-full.json" "$RUNNER_TEMP/phpcs-stderr.txt"
