@@ -233,11 +233,19 @@ add_action( 'admin_menu', 'hds_home_content_register_menu' );
  * @return void
  */
 function hds_home_content_save(): void {
-	if ( ! isset( $_POST['hds_home_content_action'] ) || 'save_home_content' !== sanitize_key( wp_unslash( $_POST['hds_home_content_action'] ) ) ) {
-		return; }
 	if ( ! current_user_can( 'edit_hds_content' ) ) {
-		wp_die( esc_html__( 'U heeft geen toestemming om de homepage te wijzigen.', 'hds' ) ); }
+		wp_die( esc_html__( 'U heeft geen toestemming om de homepage te wijzigen.', 'hds' ) );
+	}
+
+	if ( ! isset( $_POST['hds_home_content_nonce'] ) ) {
+		return;
+	}
+
 	check_admin_referer( 'hds_save_home_content', 'hds_home_content_nonce' );
+
+	if ( ! isset( $_POST['hds_home_content_action'] ) || 'save_home_content' !== sanitize_key( wp_unslash( $_POST['hds_home_content_action'] ) ) ) {
+		return;
+	}
 	$values = [];
 	foreach ( hds_home_content_fields() as $key => $field ) {
 		if ( isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ) {
@@ -283,7 +291,7 @@ function hds_home_content_render_page(): void {
 	<div class="wrap">
 		<h1><?php esc_html_e( 'Homepage beheren', 'hds' ); ?></h1>
 		<p><?php esc_html_e( 'De vaste volgorde en vormgeving blijven behouden. Wijzig hier de teksten. Eén regel staat voor één item; verplaats regels om de volgorde te wijzigen.', 'hds' ); ?></p>
-		<?php if ( isset( $_GET['updated'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['updated'] ) ) ) : ?>
+		<?php if ( '1' === filter_input( INPUT_GET, 'updated', FILTER_SANITIZE_NUMBER_INT ) ) : ?>
 			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Homepage-inhoud is opgeslagen.', 'hds' ); ?></p></div>
 		<?php endif; ?>
 		<form method="post" action="">
