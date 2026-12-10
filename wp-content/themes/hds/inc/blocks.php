@@ -29,39 +29,39 @@ function hds_register_custom_blocks(): void {
 
 	$blocks = [
 		'service-card' => [
-			'render'    => 'hds_render_service_card',
-			'title'     => __( 'HDS Service Card', 'hds' ),
-			'desc'      => __( 'Toon een service kaart met icoon, titel, excerpt en link.', 'hds' ),
-			'icon'      => 'admin-page',
-			'category'  => 'hds-service',
+			'render'   => 'hds_render_service_card',
+			'title'    => __( 'HDS Service Card', 'hds' ),
+			'desc'     => __( 'Toon een service kaart met icoon, titel, excerpt en link.', 'hds' ),
+			'icon'     => 'admin-page',
+			'category' => 'hds-service',
 		],
 		'testimonial'  => [
-			'render'    => 'hds_render_testimonial',
-			'title'     => __( 'HDS Referenties', 'hds' ),
-			'desc'      => __( 'Toon referenties van klanten uit het hds_testimonial CPT.', 'hds' ),
-			'icon'      => 'format-quote',
-			'category'  => 'hds-service',
+			'render'   => 'hds_render_testimonial',
+			'title'    => __( 'HDS Referenties', 'hds' ),
+			'desc'     => __( 'Toon referenties van klanten uit het hds_testimonial CPT.', 'hds' ),
+			'icon'     => 'format-quote',
+			'category' => 'hds-service',
 		],
 		'job-listing'  => [
-			'render'    => 'hds_render_job_listing',
-			'title'     => __( 'HDS Vacatures', 'hds' ),
-			'desc'      => __( 'Toon openstaande vacatures met details en solliciteerknop.', 'hds' ),
-			'icon'      => 'businessperson',
-			'category'  => 'hds-service',
+			'render'   => 'hds_render_job_listing',
+			'title'    => __( 'HDS Vacatures', 'hds' ),
+			'desc'     => __( 'Toon openstaande vacatures met details en solliciteerknop.', 'hds' ),
+			'icon'     => 'businessperson',
+			'category' => 'hds-service',
 		],
 		'contact-info' => [
-			'render'    => 'hds_render_contact_info',
-			'title'     => __( 'HDS Contactgegevens', 'hds' ),
-			'desc'      => __( 'Toon bedrijfsgegevens uit de Customizer (telefoon, e-mail, adres, KVK, BTW).', 'hds' ),
-			'icon'      => 'phone',
-			'category'  => 'hds-content',
+			'render'   => 'hds_render_contact_info',
+			'title'    => __( 'HDS Contactgegevens', 'hds' ),
+			'desc'     => __( 'Toon bedrijfsgegevens uit de Customizer (telefoon, e-mail, adres, KVK, BTW).', 'hds' ),
+			'icon'     => 'phone',
+			'category' => 'hds-content',
 		],
 		'client-logos' => [
-			'render'    => 'hds_render_client_logos',
-			'title'     => __( 'HDS Opdrachtgevers', 'hds' ),
-			'desc'      => __( 'Toon de bevestigde opdrachtgevers met hun logo en externe website.', 'hds' ),
-			'icon'      => 'businessperson',
-			'category'  => 'hds-content',
+			'render'   => 'hds_render_client_logos',
+			'title'    => __( 'HDS Opdrachtgevers', 'hds' ),
+			'desc'     => __( 'Toon de bevestigde opdrachtgevers met hun logo en externe website.', 'hds' ),
+			'icon'     => 'businessperson',
+			'category' => 'hds-content',
 		],
 	];
 
@@ -76,11 +76,14 @@ function hds_register_custom_blocks(): void {
 			true
 		);
 
-		register_block_type( 'hds/' . $name, [
-			'editor_script'   => $handle,
-			'render_callback' => $config['render'],
-			'attributes'      => hds_get_block_attributes( $name ),
-		] );
+		register_block_type(
+			'hds/' . $name,
+			[
+				'editor_script'   => $handle,
+				'render_callback' => $config['render'],
+				'attributes'      => hds_get_block_attributes( $name ),
+			]
+		);
 	}
 }
 add_action( 'init', 'hds_register_custom_blocks' );
@@ -91,28 +94,70 @@ add_action( 'init', 'hds_register_custom_blocks' );
 function hds_get_block_attributes( string $block ): array {
 	$attributes = [
 		'service-card' => [
-			'pageId'    => [ 'type' => 'integer', 'default' => 0 ],
-			'showImage' => [ 'type' => 'boolean', 'default' => false ],
+			'pageId'    => [
+				'type'    => 'integer',
+				'default' => 0,
+			],
+			'showImage' => [
+				'type'    => 'boolean',
+				'default' => false,
+			],
 		],
-		'testimonial' => [
-			'count'         => [ 'type' => 'integer', 'default' => 3 ],
-			'showRating'    => [ 'type' => 'boolean', 'default' => true ],
-			'selectedItems' => [ 'type' => 'array',   'default' => [] ],
+		'testimonial'  => [
+			'count'         => [
+				'type'    => 'integer',
+				'default' => 3,
+			],
+			'showRating'    => [
+				'type'    => 'boolean',
+				'default' => true,
+			],
+			'selectedItems' => [
+				'type'    => 'array',
+				'default' => [],
+			],
 		],
-		'job-listing' => [
-			'count'   => [ 'type' => 'integer', 'default' => 5 ],
-			'showAll' => [ 'type' => 'boolean', 'default' => true ],
+		'job-listing'  => [
+			'count'   => [
+				'type'    => 'integer',
+				'default' => 5,
+			],
+			'showAll' => [
+				'type'    => 'boolean',
+				'default' => true,
+			],
 		],
 		'contact-info' => [
-			'showPhone'   => [ 'type' => 'boolean', 'default' => true ],
-			'showEmail'   => [ 'type' => 'boolean', 'default' => true ],
-			'showAddress' => [ 'type' => 'boolean', 'default' => true ],
-			'showKVK'     => [ 'type' => 'boolean', 'default' => true ],
-			'showHours'   => [ 'type' => 'boolean', 'default' => false ],
-			'showSocial'  => [ 'type' => 'boolean', 'default' => false ],
+			'showPhone'   => [
+				'type'    => 'boolean',
+				'default' => true,
+			],
+			'showEmail'   => [
+				'type'    => 'boolean',
+				'default' => true,
+			],
+			'showAddress' => [
+				'type'    => 'boolean',
+				'default' => true,
+			],
+			'showKVK'     => [
+				'type'    => 'boolean',
+				'default' => true,
+			],
+			'showHours'   => [
+				'type'    => 'boolean',
+				'default' => false,
+			],
+			'showSocial'  => [
+				'type'    => 'boolean',
+				'default' => false,
+			],
 		],
 		'client-logos' => [
-			'variant' => [ 'type' => 'string', 'default' => 'grid' ],
+			'variant' => [
+				'type'    => 'string',
+				'default' => 'grid',
+			],
 		],
 	];
 
@@ -172,7 +217,10 @@ function hds_render_testimonial( array $attributes, string $content, \WP_Block $
 	ob_start();
 	?>
 	<div class="hds-testimonial-grid">
-		<?php while ( $query->have_posts() ) : $query->the_post(); ?>
+		<?php
+		while ( $query->have_posts() ) :
+			$query->the_post();
+			?>
 			<blockquote class="hds-testimonial-card">
 				<p class="hds-testimonial-card__quote">
 					&ldquo;<?php echo esc_html( wp_strip_all_tags( get_the_content() ) ); ?>&rdquo;
@@ -183,7 +231,8 @@ function hds_render_testimonial( array $attributes, string $content, \WP_Block $
 					</cite>
 					<?php
 					$company = get_post_meta( get_the_ID(), 'hds_company_name', true );
-					if ( $company ) : ?>
+					if ( $company ) :
+						?>
 						<span class="hds-testimonial-card__company"><?php echo esc_html( $company ); ?></span>
 					<?php endif; ?>
 					<?php if ( $attributes['showRating'] ?? true ) : ?>
@@ -238,7 +287,10 @@ function hds_render_job_listing( array $attributes, string $content, \WP_Block $
 	ob_start();
 	?>
 	<div class="hds-vacancy-list">
-		<?php while ( $query->have_posts() ) : $query->the_post(); ?>
+		<?php
+		while ( $query->have_posts() ) :
+			$query->the_post();
+			?>
 			<article class="hds-vacancy-card" itemscope itemtype="https://schema.org/JobPosting">
 				<h3 class="hds-vacancy-card__title" itemprop="title">
 					<?php the_title(); ?>
@@ -250,7 +302,8 @@ function hds_render_job_listing( array $attributes, string $content, \WP_Block $
 					$hours    = get_post_meta( get_the_ID(), 'hds_hours_per_week', true );
 					$deadline = get_post_meta( get_the_ID(), 'hds_deadline', true );
 
-					if ( $hours ) : ?>
+					if ( $hours ) :
+						?>
 						<div class="hds-vacancy-card__meta-item">
 							<dt><?php esc_html_e( 'Uren', 'hds' ); ?></dt>
 							<dd><?php echo esc_html( $hours ); ?> <?php esc_html_e( 'uur per week', 'hds' ); ?></dd>
@@ -271,8 +324,8 @@ function hds_render_job_listing( array $attributes, string $content, \WP_Block $
 				</dl>
 
 				<?php
-				$content      = get_the_content();
-				$intro        = wp_trim_words( wp_strip_all_tags( $content ), 35, '...' );
+				$content = get_the_content();
+				$intro   = wp_trim_words( wp_strip_all_tags( $content ), 35, '...' );
 				?>
 				<p class="hds-vacancy-card__intro"><?php echo esc_html( $intro ); ?></p>
 				<details class="hds-vacancy-card__details">
@@ -390,8 +443,8 @@ function hds_render_contact_info( array $attributes, string $content, \WP_Block 
  *   - 'grid'  — full card grid with logo + name + external link (referenties page)
  *   - 'strip' — compact homepage logo strip with a CTA button
  *
- * @param array  $attributes Block attributes.
- * @param string $content    Saved block content.
+ * @param array    $attributes Block attributes.
+ * @param string   $content    Saved block content.
  * @param WP_Block $block    Block instance.
  */
 function hds_render_client_logos( array $attributes = array(), string $content = '', \WP_Block $block = null ): string {
