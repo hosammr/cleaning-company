@@ -172,8 +172,8 @@ function hds_get_block_attributes( string $block ): array {
 /**
  * Render hds/service-card block.
  *
- * @param array    $attributes Block attributes.
- * @param string   $content    Saved block content.
+ * @param array     $attributes Block attributes.
+ * @param string    $content    Saved block content.
  * @param \WP_Block $block     Block instance.
  * @return string
  */
@@ -241,12 +241,12 @@ function hds_render_testimonial( array $attributes, string $content, \WP_Block $
 				<footer class="hds-testimonial-card__footer">
 					<cite class="hds-testimonial-card__author">
 						<?php
-					$author_name = get_post_meta( get_the_ID(), 'hds_author_name', true );
-					if ( '' === $author_name ) {
-						$author_name = get_the_title();
-					}
-					echo esc_html( $author_name );
-					?>
+						$author_name = get_post_meta( get_the_ID(), 'hds_author_name', true );
+						if ( '' === $author_name ) {
+							$author_name = get_the_title();
+						}
+						echo esc_html( $author_name );
+						?>
 					</cite>
 					<?php
 					$company = get_post_meta( get_the_ID(), 'hds_company_name', true );
