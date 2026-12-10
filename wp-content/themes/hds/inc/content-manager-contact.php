@@ -125,13 +125,19 @@ function hds_contact_content( string $key ): string {
  * @return void
  */
 function hds_contact_content_save(): void {
-	if ( ! isset( $_POST['hds_contact_content_action'] ) || 'save' !== sanitize_key( wp_unslash( $_POST['hds_contact_content_action'] ) ) ) {
-		return;
-	}
 	if ( ! current_user_can( 'edit_hds_content' ) ) {
 		wp_die( esc_html__( 'U heeft geen toestemming om deze inhoud te wijzigen.', 'hds' ) );
 	}
+
+	if ( ! isset( $_POST['hds_contact_content_nonce'] ) ) {
+		return;
+	}
+
 	check_admin_referer( 'hds_contact_content_save', 'hds_contact_content_nonce' );
+
+	if ( ! isset( $_POST['hds_contact_content_action'] ) || 'save' !== sanitize_key( wp_unslash( $_POST['hds_contact_content_action'] ) ) ) {
+		return;
+	}
 	foreach ( hds_contact_content_fields() as $key => $field ) {
 		if ( isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ) {
 			$value = 'textarea' === $field['type']
@@ -178,7 +184,7 @@ function hds_contact_content_render(): void {
 	<div class="wrap">
 		<h1><?php esc_html_e( 'Contactpagina', 'hds' ); ?></h1>
 		<p><?php esc_html_e( 'Wijzig de teksten van de contactpagina. Telefoonnummers, e-mailadres en sociale links worden beheerd bij Bedrijfsgegevens. De werking van het formulier blijft ongewijzigd.', 'hds' ); ?></p>
-		<?php if ( isset( $_GET['updated'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['updated'] ) ) ) : ?>
+		<?php if ( '1' === filter_input( INPUT_GET, 'updated', FILTER_SANITIZE_NUMBER_INT ) ) : ?>
 			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Contactpagina is opgeslagen.', 'hds' ); ?></p></div>
 		<?php endif; ?>
 		<form method="post">
