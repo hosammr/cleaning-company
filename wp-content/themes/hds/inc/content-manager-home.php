@@ -74,8 +74,13 @@ function hds_home_content_save(): void {
 	check_admin_referer( 'hds_save_home_content', 'hds_home_content_nonce' );
 	$values = [];
 	foreach ( hds_home_content_fields() as $key => $field ) {
-		$raw = isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : '';
-		$values[ $key ] = 'text' === $field['type'] ? sanitize_text_field( $raw ) : sanitize_textarea_field( $raw );
+		if ( isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ) {
+			$values[ $key ] = 'text' === $field['type']
+				? sanitize_text_field( wp_unslash( $_POST[ $key ] ) )
+				: sanitize_textarea_field( wp_unslash( $_POST[ $key ] ) );
+		} else {
+			$values[ $key ] = '';
+		}
 	}
 	update_option( 'hds_home_content', $values, false );
 	wp_safe_redirect( add_query_arg( [ 'page' => 'hds-content-home', 'updated' => '1' ], admin_url( 'admin.php' ) ) );
