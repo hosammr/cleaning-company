@@ -35,39 +35,12 @@ jobs:
         run: |
           set -euo pipefail
           set +e
-          vendor/bin/phpcs --standard=phpcs.xml --report=json > "$RUNNER_TEMP/phpcs-full.json" 2> "$RUNNER_TEMP/phpcs-stderr.txt"
+          vendor/bin/phpcs --standard=phpcs.xml --report=summary > "$RUNNER_TEMP/phpcs-full.txt" 2>&1
           PHPCS_EXIT=$?
           set -e
+          cat "$RUNNER_TEMP/phpcs-full.txt"
           if [[ "$PHPCS_EXIT" -gt 2 ]]; then
             echo "PHPCS failed unexpectedly with exit code $PHPCS_EXIT."
             exit "$PHPCS_EXIT"
           fi
-          php -r '
-            $data = json_decode( file_get_contents( $argv[1] ), true );
-            if ( ! is_array( $data ) ) {
-              fwrite( STDERR, file_get_contents( $argv[2] ) );
-              fwrite( STDERR, "Could not parse PHPCS JSON report.\n" );
-              exit( 2 );
-            }
-            $totals = $data["totals"] ?? [];
-            printf(
-              "FULL THEME TOTALS: %d errors, %d warnings.\n",
-              (int) ( $totals["errors"] ?? 0 ),
-              (int) ( $totals["warnings"] ?? 0 )
-            );
-            $files = $data["files"] ?? [];
-            uasort(
-              $files,
-              static function ( $a, $b ) {
-                return ( (int) ( $b["errors"] ?? 0 ) ) <=> ( (int) ( $a["errors"] ?? 0 ) );
-              }
-            );
-            foreach ( $files as $file => $details ) {
-              $errors = (int) ( $details["errors"] ?? 0 );
-              $warnings = (int) ( $details["warnings"] ?? 0 );
-              if ( $errors > 0 || $warnings > 0 ) {
-                printf( "%3d errors | %3d warnings | %s\n", $errors, $warnings, $file );
-              }
-            }
-            exit( 0 );
-          ' "$RUNNER_TEMP/phpcs-full.json" "$RUNNER_TEMP/phpcs-stderr.txt"
+          echo "Audit completed. Findings are reported above; no source files were changed."
