@@ -218,10 +218,6 @@ add_action( 'admin_menu', 'hds_about_content_register_menu' );
  * @return void
  */
 function hds_about_content_save(): void {
-	if ( ! current_user_can( 'edit_hds_content' ) ) {
-		wp_die( esc_html__( 'U heeft geen toestemming om deze inhoud te wijzigen.', 'hds' ) );
-	}
-
 	if ( ! isset( $_POST['hds_about_content_nonce'] ) ) {
 		return;
 	}
@@ -230,6 +226,10 @@ function hds_about_content_save(): void {
 
 	if ( ! isset( $_POST['hds_about_content_action'] ) || 'save_about_content' !== sanitize_key( wp_unslash( $_POST['hds_about_content_action'] ) ) ) {
 		return;
+	}
+
+	if ( ! current_user_can( 'edit_hds_content' ) ) {
+		wp_die( esc_html__( 'U heeft geen toestemming om deze inhoud te wijzigen.', 'hds' ) );
 	}
 	$values = [];
 	foreach ( hds_about_content_fields() as $key => $field ) {
