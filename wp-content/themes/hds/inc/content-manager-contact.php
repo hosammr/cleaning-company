@@ -48,7 +48,7 @@ function hds_contact_content_save(): void {
 	}
 	check_admin_referer( 'hds_contact_content_save', 'hds_contact_content_nonce' );
 	foreach ( hds_contact_content_fields() as $key => $field ) {
-		$raw = isset( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : '';
+		$raw = isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : '';
 		$value = 'textarea' === $field['type'] ? sanitize_textarea_field( $raw ) : sanitize_text_field( $raw );
 		set_theme_mod( 'hds_' . $key, $value );
 	}
