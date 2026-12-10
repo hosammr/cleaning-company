@@ -5,9 +5,16 @@
  *
  * @package HDS
  */
-if ( ! defined( 'ABSPATH' ) ) {
-	exit; }
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Get the editable fields for the About and Quality pages.
+ *
+ * @return array<string, array<string, string>> Field definitions.
+ */
 function hds_about_content_fields(): array {
 	return [
 		'over_mission_heading'           => [
@@ -143,6 +150,12 @@ function hds_about_content_fields(): array {
 	];
 }
 
+/**
+ * Get a saved About or Quality page value.
+ *
+ * @param string $key Content field key.
+ * @return string Field value.
+ */
 function hds_about_content( string $key ): string {
 	$fields = hds_about_content_fields();
 	if ( ! isset( $fields[ $key ] ) ) {
@@ -152,6 +165,12 @@ function hds_about_content( string $key ): string {
 	return is_string( $value ) ? $value : $fields[ $key ]['default'];
 }
 
+/**
+ * Get non-empty lines from an About or Quality page field.
+ *
+ * @param string $key Content field key.
+ * @return array<int, string> Content lines.
+ */
 function hds_about_content_lines( string $key ): array {
 	return array_values(
 		array_filter(
@@ -163,6 +182,12 @@ function hds_about_content_lines( string $key ): array {
 	);
 }
 
+/**
+ * Parse paired title and description values.
+ *
+ * @param string $key Content field key.
+ * @return array<int, array{title: string, description: string}> Parsed items.
+ */
 function hds_about_content_pairs( string $key ): array {
 	$items = [];
 	foreach ( hds_about_content_lines( $key ) as $line ) {
@@ -177,11 +202,21 @@ function hds_about_content_pairs( string $key ): array {
 	return $items;
 }
 
+/**
+ * Register the About and Quality content management screen.
+ *
+ * @return void
+ */
 function hds_about_content_register_menu(): void {
 	add_submenu_page( 'hds-content-manager', __( 'Over HDS en Kwaliteit', 'hds' ), __( 'Over HDS & Kwaliteit', 'hds' ), 'edit_hds_content', 'hds-content-about', 'hds_about_content_render_page' );
 }
 add_action( 'admin_menu', 'hds_about_content_register_menu' );
 
+/**
+ * Validate and save About and Quality page content.
+ *
+ * @return void
+ */
 function hds_about_content_save(): void {
 	if ( ! isset( $_POST['hds_about_content_action'] ) || 'save_about_content' !== sanitize_key( wp_unslash( $_POST['hds_about_content_action'] ) ) ) {
 		return; }
@@ -212,6 +247,11 @@ function hds_about_content_save(): void {
 }
 add_action( 'admin_init', 'hds_about_content_save' );
 
+/**
+ * Render the About and Quality content management screen.
+ *
+ * @return void
+ */
 function hds_about_content_render_page(): void {
 	if ( ! current_user_can( 'edit_hds_content' ) ) {
 		wp_die( esc_html__( 'U heeft geen toegang tot deze pagina.', 'hds' ) ); }
