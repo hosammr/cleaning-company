@@ -1,7 +1,11 @@
 name: TEMP PHPCBF Service Functions
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - feature/hds-content-manager
+    paths:
+      - '.github/workflows/temp-phpcbf-service-functions.yml'
 
 permissions:
   contents: write
