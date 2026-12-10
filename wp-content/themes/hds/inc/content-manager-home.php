@@ -74,7 +74,7 @@ function hds_home_content_save(): void {
 	check_admin_referer( 'hds_save_home_content', 'hds_home_content_nonce' );
 	$values = [];
 	foreach ( hds_home_content_fields() as $key => $field ) {
-		$raw = isset( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : '';
+		$raw = isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : '';
 		$values[ $key ] = 'text' === $field['type'] ? sanitize_text_field( $raw ) : sanitize_textarea_field( $raw );
 	}
 	update_option( 'hds_home_content', $values, false );
