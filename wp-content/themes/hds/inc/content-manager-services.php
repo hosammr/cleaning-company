@@ -200,7 +200,10 @@ function hds_content_manager_render_services_page(): void {
 			<?php foreach ( $services as $service_slug => $service_data ) : ?>
 				<a
 					class="nav-tab<?php echo $slug === $service_slug ? ' nav-tab-active' : ''; ?>"
-					href="<?php echo esc_url( add_query_arg( [ 'page' => 'hds-content-services', 'service' => $service_slug ], admin_url( 'admin.php' ) ) ); ?>"
+					href="<?php echo esc_url( add_query_arg( [
+						'page'    => 'hds-content-services',
+						'service' => $service_slug,
+					], admin_url( 'admin.php' ) ) ); ?>"
 				><?php echo esc_html( $service_data['title'] ); ?></a>
 			<?php endforeach; ?>
 		</nav>
