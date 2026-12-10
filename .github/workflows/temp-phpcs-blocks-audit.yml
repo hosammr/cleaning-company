@@ -23,7 +23,7 @@ jobs:
       - run: composer install --no-interaction --no-progress --prefer-dist
       - name: PHP syntax
         run: php -l wp-content/themes/hds/inc/blocks.php
-      - name: Full targeted PHPCS report
+      - name: Final targeted PHPCS report
         shell: bash
         run: |
           set +e
