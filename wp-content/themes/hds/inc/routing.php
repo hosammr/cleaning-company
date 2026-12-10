@@ -10,6 +10,8 @@
 
 /**
  * Add template-specific body classes.
+ *
+ * @param array $classes Existing body classes.
  */
 function hds_template_body_classes( array $classes ): array {
 	if ( is_page_template() ) {
@@ -53,7 +55,10 @@ add_filter( 'body_class', 'hds_template_body_classes' );
  * 301-redirect removed pages to their approved destinations.
  */
 function hds_redirect_removed_pages(): void {
-	$path = untrailingslashit( (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH ) );
+	$request_uri = isset( $_SERVER['REQUEST_URI'] )
+		? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) )
+		: '';
+	$path        = untrailingslashit( (string) wp_parse_url( $request_uri, PHP_URL_PATH ) );
 
 	$redirects = [
 		'/glas-en-gevel' => '/glasbewassing/',

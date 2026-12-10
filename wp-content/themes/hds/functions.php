@@ -34,37 +34,45 @@ function hds_setup(): void {
 	add_theme_support( 'wp-block-styles' );
 	add_theme_support( 'editor-styles' );
 	add_theme_support( 'responsive-embeds' );
-	add_theme_support( 'html5', [
-		'comment-list',
-		'comment-form',
-		'search-form',
-		'gallery',
-		'caption',
-		'style',
-		'script',
-	] );
+	add_theme_support(
+		'html5',
+		[
+			'comment-list',
+			'comment-form',
+			'search-form',
+			'gallery',
+			'caption',
+			'style',
+			'script',
+		]
+	);
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
-	add_theme_support( 'custom-logo', [
-		'height'      => 80,
-		'width'       => 280,
-		'flex-width'  => true,
-		'flex-height' => true,
-		'unlink-homepage-logo' => false,
-	] );
+	add_theme_support(
+		'custom-logo',
+		[
+			'height'               => 80,
+			'width'                => 280,
+			'flex-width'           => true,
+			'flex-height'          => true,
+			'unlink-homepage-logo' => false,
+		]
+	);
 	add_theme_support( 'customize-selective-refresh-widgets' );
 	add_theme_support( 'align-wide' );
 	add_theme_support( 'appearance-tools' );
 	add_theme_support( 'editor-styles' );
 	add_theme_support( 'automatic-feed-links' );
 
-	register_nav_menus( [
-		'primary'         => __( 'Hoofdmenu', 'hds' ),
-		'footer-services' => __( 'Footer - Diensten', 'hds' ),
-		'footer-about'    => __( 'Footer - Over HDS', 'hds' ),
-		'footer-airfixr'  => __( 'Footer - Luchtreiniging', 'hds' ),
-		'footer-legal'    => __( 'Footer - Juridisch', 'hds' ),
-	] );
+	register_nav_menus(
+		[
+			'primary'         => __( 'Hoofdmenu', 'hds' ),
+			'footer-services' => __( 'Footer - Diensten', 'hds' ),
+			'footer-about'    => __( 'Footer - Over HDS', 'hds' ),
+			'footer-airfixr'  => __( 'Footer - Luchtreiniging', 'hds' ),
+			'footer-legal'    => __( 'Footer - Juridisch', 'hds' ),
+		]
+	);
 
 	add_editor_style( 'assets/css/editor.css' );
 }
@@ -74,35 +82,56 @@ add_action( 'after_setup_theme', 'hds_setup' );
  * Register block styles.
  */
 function hds_register_block_styles(): void {
-	register_block_style( 'core/button', [
-		'name'  => 'secondary',
-		'label' => __( 'Secondary', 'hds' ),
-	] );
-	register_block_style( 'core/button', [
-		'name'  => 'cta',
-		'label' => __( 'CTA', 'hds' ),
-	] );
-	register_block_style( 'core/group', [
-		'name'  => 'card',
-		'label' => __( 'Card', 'hds' ),
-	] );
-	register_block_style( 'core/group', [
-		'name'  => 'banner',
-		'label' => __( 'Banner', 'hds' ),
-	] );
-	register_block_style( 'core/list', [
-		'name'  => 'icon-list',
-		'label' => __( 'Icon List', 'hds' ),
-	] );
-	register_block_style( 'core/list', [
-		'name'  => 'no-bullet',
-		'label' => __( 'No Bullets', 'hds' ),
-	] );
+	register_block_style(
+		'core/button',
+		[
+			'name'  => 'secondary',
+			'label' => __( 'Secondary', 'hds' ),
+		]
+	);
+	register_block_style(
+		'core/button',
+		[
+			'name'  => 'cta',
+			'label' => __( 'CTA', 'hds' ),
+		]
+	);
+	register_block_style(
+		'core/group',
+		[
+			'name'  => 'card',
+			'label' => __( 'Card', 'hds' ),
+		]
+	);
+	register_block_style(
+		'core/group',
+		[
+			'name'  => 'banner',
+			'label' => __( 'Banner', 'hds' ),
+		]
+	);
+	register_block_style(
+		'core/list',
+		[
+			'name'  => 'icon-list',
+			'label' => __( 'Icon List', 'hds' ),
+		]
+	);
+	register_block_style(
+		'core/list',
+		[
+			'name'  => 'no-bullet',
+			'label' => __( 'No Bullets', 'hds' ),
+		]
+	);
 
-	register_block_style( 'core/separator', [
-		'name'  => 'dots',
-		'label' => __( 'Dots', 'hds' ),
-	] );
+	register_block_style(
+		'core/separator',
+		[
+			'name'  => 'dots',
+			'label' => __( 'Dots', 'hds' ),
+		]
+	);
 }
 add_action( 'init', 'hds_register_block_styles' );
 
@@ -110,9 +139,12 @@ add_action( 'init', 'hds_register_block_styles' );
  * Register block pattern categories.
  */
 function hds_register_block_pattern_categories(): void {
-	register_block_pattern_category( 'hds-patterns', [
-		'label' => __( 'HDS Patronen', 'hds' ),
-	] );
+	register_block_pattern_category(
+		'hds-patterns',
+		[
+			'label' => __( 'HDS Patronen', 'hds' ),
+		]
+	);
 }
 add_action( 'init', 'hds_register_block_pattern_categories' );
 
@@ -127,7 +159,7 @@ require_once HDS_DIR . '/inc/sanitize.php';
 require_once HDS_DIR . '/inc/validation.php';
 require_once HDS_DIR . '/inc/routing.php';
 require_once HDS_DIR . '/inc/error-handler.php';
-require_once HDS_DIR . '/inc/walker-nav.php';
+require_once HDS_DIR . '/inc/class-hds-walker-nav-menu.php';
 require_once HDS_DIR . '/inc/seo.php';
 require_once HDS_DIR . '/inc/analytics.php';
 require_once HDS_DIR . '/inc/components.php';

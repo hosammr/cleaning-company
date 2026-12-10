@@ -33,28 +33,28 @@
  */
 function hds_get_services(): array {
 	return [
-		'kantoor-schoonmaak' => [
-			'title'           => __( 'Kantoorreiniging', 'hds' ),
-			'subtitle'        => __( 'Professionele kantoorreiniging op maat voor een schone en representatieve werkomgeving.', 'hds' ),
-			'hero_image'      => 0,
+		'kantoor-schoonmaak'                => [
+			'title'              => __( 'Kantoorreiniging', 'hds' ),
+			'subtitle'           => __( 'Professionele kantoorreiniging op maat voor een schone en representatieve werkomgeving.', 'hds' ),
+			'hero_image'         => 0,
 			'visual_break_image' => 361,
-			'eyebrow'         => __( 'Kantoorreiniging', 'hds' ),
-			'intro'           => [
-				'eyebrow'     => __( 'Onze dienst', 'hds' ),
-				'title'       => __( 'Kantoorreiniging op maat', 'hds' ),
-				'intro_text'  => __( 'Een schone kantooromgeving draagt bij aan een prettige en verzorgde werkomgeving.', 'hds' ),
-				'paragraphs'  => [
+			'eyebrow'            => __( 'Kantoorreiniging', 'hds' ),
+			'intro'              => [
+				'eyebrow'    => __( 'Onze dienst', 'hds' ),
+				'title'      => __( 'Kantoorreiniging op maat', 'hds' ),
+				'intro_text' => __( 'Een schone kantooromgeving draagt bij aan een prettige en verzorgde werkomgeving.', 'hds' ),
+				'paragraphs' => [
 					__( 'Wij verzorgen de schoonmaak van kantoren en kantoorruimtes, zoals werkplekken, vergaderzalen en overige ruimtes binnen uw kantoor.', 'hds' ),
 					__( 'De werkzaamheden stemmen wij af op uw wensen en het gebruik van de ruimtes. Zo blijft uw kantoor schoon en verzorgd voor medewerkers en bezoekers.', 'hds' ),
 				],
-				'benefits'    => [
+				'benefits'   => [
 					__( 'Schoonmaak van kantoorruimtes en werkplekken', 'hds' ),
 					__( 'Schoonmaak van sanitaire ruimtes', 'hds' ),
 					__( 'Reiniging van keukens en pantry\'s', 'hds' ),
 					__( 'Vrijblijvende offerte', 'hds' ),
 				],
 			],
-			'checklist'       => [
+			'checklist'          => [
 				[ 'text' => __( 'Schoonmaak van kantoorruimtes, vergaderzalen en werkplekken', 'hds' ) ],
 				[ 'text' => __( 'Reiniging van sanitaire voorzieningen en het aanvullen van verbruiksartikelen', 'hds' ) ],
 				[ 'text' => __( 'Stofzuigen en dweilen van vloeren', 'hds' ) ],
@@ -62,8 +62,8 @@ function hds_get_services(): array {
 				[ 'text' => __( 'Reiniging van keukens en pantry\'s', 'hds' ) ],
 				[ 'text' => __( 'Glasbewassing van de binnenzijde van ramen, deuren en glazen tussenwanden', 'hds' ) ],
 			],
-			'industries'      => [ 'kantoren', 'zorginstellingen', 'scholen', 'retail', 'overheid', 'bedrijfsverzamelgebouwen' ],
-			'faq'             => [
+			'industries'         => [ 'kantoren', 'zorginstellingen', 'scholen', 'retail', 'overheid', 'bedrijfsverzamelgebouwen' ],
+			'faq'                => [
 				[
 					'q' => __( 'Welke ruimtes worden bij kantoorreiniging schoongemaakt?', 'hds' ),
 					'a' => __( 'Wij reinigen kantoorruimtes, vergaderzalen, werkplekken, sanitaire voorzieningen en keukens of pantry\'s. De werkzaamheden stemmen wij af op uw wensen.', 'hds' ),
@@ -77,40 +77,40 @@ function hds_get_services(): array {
 					'a' => __( 'Ja. Wij maken graag een vrijblijvende offerte op maat. Tijdens de kennismaking bespreken wij uw wensen en stellen wij een passend voorstel op.', 'hds' ),
 				],
 			],
-			'seo_title'       => __( 'Kantoorreiniging | Schoonmaak van kantoren en werkplekken | Hamdoun Schoonmaak', 'hds' ),
-			'seo_description' => __( 'Kantoorreiniging door Hamdoun Schoonmaak. Wij reinigen kantoren, werkplekken, sanitair en keukens, afgestemd op uw wensen. Vraag vrijblijvend een offerte aan.', 'hds' ),
+			'seo_title'          => __( 'Kantoorreiniging | Schoonmaak van kantoren en werkplekken | Hamdoun Schoonmaak', 'hds' ),
+			'seo_description'    => __( 'Kantoorreiniging door Hamdoun Schoonmaak. Wij reinigen kantoren, werkplekken, sanitair en keukens, afgestemd op uw wensen. Vraag vrijblijvend een offerte aan.', 'hds' ),
 		],
 
-		'glasbewassing' => [
-			'title'           => __( 'Glasbewassing', 'hds' ),
-			'subtitle'        => __( 'Professionele glasbewassing voor bedrijfspanden, kantoren en commercieel vastgoed. Strak resultaat, veilig uitgevoerd.', 'hds' ),
-			'hero_image'      => 0,
+		'glasbewassing'                     => [
+			'title'              => __( 'Glasbewassing', 'hds' ),
+			'subtitle'           => __( 'Professionele glasbewassing voor bedrijfspanden, kantoren en commercieel vastgoed. Strak resultaat, veilig uitgevoerd.', 'hds' ),
+			'hero_image'         => 0,
 			'visual_break_image' => 362,
-			'eyebrow'         => __( 'Glasbewassing', 'hds' ),
-			'intro'           => [
-				'eyebrow'     => __( 'Onze dienst', 'hds' ),
-				'title'       => __( 'Glasbewassing voor bedrijven en instellingen', 'hds' ),
-				'intro_text'  => __( 'Schone ramen en glazen puien dragen bij aan een verzorgde uitstraling van uw pand.', 'hds' ),
-				'paragraphs'  => [
+			'eyebrow'            => __( 'Glasbewassing', 'hds' ),
+			'intro'              => [
+				'eyebrow'    => __( 'Onze dienst', 'hds' ),
+				'title'      => __( 'Glasbewassing voor bedrijven en instellingen', 'hds' ),
+				'intro_text' => __( 'Schone ramen en glazen puien dragen bij aan een verzorgde uitstraling van uw pand.', 'hds' ),
+				'paragraphs' => [
 					__( 'Wij verzorgen de glasbewassing van ramen, puien en andere glaspartijen, zowel de binnenzijde als de buitenzijde van uw pand.', 'hds' ),
 					__( 'De werkzaamheden stemmen wij af op uw wensen en de mogelijkheden van de locatie. Wij maken graag duidelijke afspraken over de uitvoering.', 'hds' ),
 				],
-				'benefits'    => [
+				'benefits'   => [
 					__( 'Binnen- en buitenglasbewassing', 'hds' ),
 					__( 'Reiniging van ramen, puien en glaspartijen', 'hds' ),
 					__( 'Afgestemd op uw wensen', 'hds' ),
 					__( 'Vrijblijvende offerte', 'hds' ),
 				],
 			],
-			'checklist'       => [
+			'checklist'          => [
 				[ 'text' => __( 'Binnen- en buitenglasbewassing van ramen, puien en glaspartijen', 'hds' ) ],
 				[ 'text' => __( 'Reinigen van zonwering, lamellen en screens', 'hds' ) ],
 				[ 'text' => __( 'Glasbewassing van lichtstraten, koepels en dakramen', 'hds' ) ],
 				[ 'text' => __( 'Reinigen van kozijnen en vensterbanken tijdens de glasronde', 'hds' ) ],
 				[ 'text' => __( 'Glasbewassing volgens de afspraken die met u zijn gemaakt', 'hds' ) ],
 			],
-			'industries'      => [ 'kantoren', 'retail', 'zorginstellingen', 'overheid', 'scholen', 'bedrijfsverzamelgebouwen' ],
-			'faq'             => [
+			'industries'         => [ 'kantoren', 'retail', 'zorginstellingen', 'overheid', 'scholen', 'bedrijfsverzamelgebouwen' ],
+			'faq'                => [
 				[
 					'q' => __( 'Welke glaspartijen worden gereinigd?', 'hds' ),
 					'a' => __( 'Wij reinigen ramen, puien en andere glaspartijen, zowel de binnenzijde als de buitenzijde van het pand.', 'hds' ),
@@ -124,39 +124,39 @@ function hds_get_services(): array {
 					'a' => __( 'Ja. Naast glasbewassing volgens een afgesproken schema kunnen wij ook eenmalig glasbewassing uitvoeren, bijvoorbeeld na een verbouwing of oplevering.', 'hds' ),
 				],
 			],
-			'seo_title'       => __( 'Glasbewassing voor bedrijven | Hamdoun Schoonmaak', 'hds' ),
-			'seo_description' => __( 'Glasbewassing door Hamdoun Schoonmaak voor ramen, puien en glaspartijen, binnen en buiten. Afgestemd op uw wensen. Vraag vrijblijvend een offerte aan.', 'hds' ),
+			'seo_title'          => __( 'Glasbewassing voor bedrijven | Hamdoun Schoonmaak', 'hds' ),
+			'seo_description'    => __( 'Glasbewassing door Hamdoun Schoonmaak voor ramen, puien en glaspartijen, binnen en buiten. Afgestemd op uw wensen. Vraag vrijblijvend een offerte aan.', 'hds' ),
 		],
 
-		'gevelreiniging' => [
-			'title'           => __( 'Gevelreiniging', 'hds' ),
-			'subtitle'        => __( 'Gevelreiniging voor woningen en winkelpanden, gericht op laagbouw en goed bereikbare gevels.', 'hds' ),
-			'hero_image'      => 0,
+		'gevelreiniging'                    => [
+			'title'              => __( 'Gevelreiniging', 'hds' ),
+			'subtitle'           => __( 'Gevelreiniging voor woningen en winkelpanden, gericht op laagbouw en goed bereikbare gevels.', 'hds' ),
+			'hero_image'         => 0,
 			'visual_break_image' => 364,
-			'eyebrow'         => __( 'Gevelreiniging', 'hds' ),
-			'intro'           => [
-				'eyebrow'     => __( 'Onze dienst', 'hds' ),
-				'title'       => __( 'Gevelreiniging voor woningen en winkelpanden', 'hds' ),
-				'intro_text'  => __( 'Een schone gevel draagt bij aan een verzorgde uitstraling van uw woning of winkelpand.', 'hds' ),
-				'paragraphs'  => [
+			'eyebrow'            => __( 'Gevelreiniging', 'hds' ),
+			'intro'              => [
+				'eyebrow'    => __( 'Onze dienst', 'hds' ),
+				'title'      => __( 'Gevelreiniging voor woningen en winkelpanden', 'hds' ),
+				'intro_text' => __( 'Een schone gevel draagt bij aan een verzorgde uitstraling van uw woning of winkelpand.', 'hds' ),
+				'paragraphs' => [
 					__( 'Wij reinigen gevels van woningen en winkelpanden, met de nadruk op laagbouw en goed bereikbare gevels. Zo verwijderen wij algemene vervuiling, groene aanslag, algen en stof- en vuilaanslag die aan de gevel hecht.', 'hds' ),
 					__( 'Voor grote of hooggelegen gevels beschikken wij momenteel niet over de benodigde apparatuur. Onze gevelreiniging richt zich daarom op panden waarvan de gevel met de beschikbare middelen goed bereikbaar is.', 'hds' ),
 				],
-				'benefits'    => [
+				'benefits'   => [
 					__( 'Reiniging van woningen en winkelpanden', 'hds' ),
 					__( 'Gericht op laagbouw en goed bereikbare gevels', 'hds' ),
 					__( 'Verwijderen van groene aanslag en algen', 'hds' ),
 					__( 'Vrijblijvende offerte', 'hds' ),
 				],
 			],
-			'checklist'       => [
+			'checklist'          => [
 				[ 'text' => __( 'Verwijderen van algemene vervuiling die aan de gevel hecht', 'hds' ) ],
 				[ 'text' => __( 'Reiniging van groene aanslag op de gevel', 'hds' ) ],
 				[ 'text' => __( 'Verwijderen van algen van de gevel', 'hds' ) ],
 				[ 'text' => __( 'Reiniging van stof- en vuilaanslag op de gevel', 'hds' ) ],
 			],
-			'industries'      => [ 'woningen', 'winkelpanden' ],
-			'faq'             => [
+			'industries'         => [ 'woningen', 'winkelpanden' ],
+			'faq'                => [
 				[
 					'q' => __( 'Voor welke soorten panden is gevelreiniging beschikbaar?', 'hds' ),
 					'a' => __( 'Wij reinigen gevels van woningen en winkelpanden, met de nadruk op laagbouw en goed bereikbare gevels.', 'hds' ),
@@ -178,32 +178,32 @@ function hds_get_services(): array {
 					'a' => __( 'Ja. Wij maken graag een vrijblijvende offerte op maat. Tijdens de kennismaking bekijken wij de gevel en bespreken wij uw wensen.', 'hds' ),
 				],
 			],
-			'seo_title'       => __( 'Gevelreiniging voor woningen en winkelpanden | Hamdoun Schoonmaak', 'hds' ),
-			'seo_description' => __( 'Gevelreiniging voor woningen en winkelpanden door Hamdoun Schoonmaak. Gericht op laagbouw en goed bereikbare gevels. Vraag vrijblijvend een offerte aan.', 'hds' ),
+			'seo_title'          => __( 'Gevelreiniging voor woningen en winkelpanden | Hamdoun Schoonmaak', 'hds' ),
+			'seo_description'    => __( 'Gevelreiniging voor woningen en winkelpanden door Hamdoun Schoonmaak. Gericht op laagbouw en goed bereikbare gevels. Vraag vrijblijvend een offerte aan.', 'hds' ),
 		],
 
-		'reguliere-schoonmaak' => [
-			'title'           => __( 'Reguliere Schoonmaak', 'hds' ),
-			'subtitle'        => __( 'Betrouwbare reguliere schoonmaak op maat voor uw bedrijf.', 'hds' ),
-			'hero_image'      => 0,
+		'reguliere-schoonmaak'              => [
+			'title'              => __( 'Reguliere Schoonmaak', 'hds' ),
+			'subtitle'           => __( 'Betrouwbare reguliere schoonmaak op maat voor uw bedrijf.', 'hds' ),
+			'hero_image'         => 0,
 			'visual_break_image' => 370,
-			'eyebrow'         => __( 'Reguliere Schoonmaak', 'hds' ),
-			'intro'           => [
-				'eyebrow'     => __( 'Onze dienst', 'hds' ),
-				'title'       => __( 'Professionele reguliere schoonmaak voor bedrijven', 'hds' ),
-				'intro_text'  => __( 'Een schone werkomgeving draagt bij aan een prettige, verzorgde en representatieve bedrijfsomgeving.', 'hds' ),
-				'paragraphs'  => [
+			'eyebrow'            => __( 'Reguliere Schoonmaak', 'hds' ),
+			'intro'              => [
+				'eyebrow'    => __( 'Onze dienst', 'hds' ),
+				'title'      => __( 'Professionele reguliere schoonmaak voor bedrijven', 'hds' ),
+				'intro_text' => __( 'Een schone werkomgeving draagt bij aan een prettige, verzorgde en representatieve bedrijfsomgeving.', 'hds' ),
+				'paragraphs' => [
 					__( 'Met reguliere schoonmaak zorgen wij ervoor dat kantoren en bedrijfsruimtes schoon en verzorgd blijven. De werkzaamheden stemmen wij af op uw locatie, het gebruik van de ruimtes en uw wensen.', 'hds' ),
 					__( 'Van algemene schoonmaak tot het reinigen van veelgebruikte ruimtes en oppervlakken: de werkzaamheden voeren wij uit volgens de afspraken die met u zijn gemaakt.', 'hds' ),
 				],
-				'benefits'    => [
+				'benefits'   => [
 					__( 'Schoonmaak van kantoren en bedrijfsruimtes', 'hds' ),
 					__( 'Schoonmaak van sanitaire ruimtes', 'hds' ),
 					__( 'Afgestemd op uw wensen', 'hds' ),
 					__( 'Vrijblijvende offerte', 'hds' ),
 				],
 			],
-			'checklist'       => [
+			'checklist'          => [
 				[ 'text' => __( 'Algemene schoonmaak van kantoorruimtes, vergaderruimtes en gemeenschappelijke ruimtes', 'hds' ) ],
 				[ 'text' => __( 'Reinigen van sanitaire voorzieningen en het aanvullen van verbruiksartikelen', 'hds' ) ],
 				[ 'text' => __( 'Stofzuigen en dweilen van vloeren, inclusief het stofvrij maken van plinten en hoeken', 'hds' ) ],
@@ -211,8 +211,8 @@ function hds_get_services(): array {
 				[ 'text' => __( 'Leegmaken van prullenbakken en afvalbeheer', 'hds' ) ],
 				[ 'text' => __( 'Reinigen van pantry\'s, keukenblokken en koffiecorners inclusief apparatuur', 'hds' ) ],
 			],
-			'industries'      => [ 'kantoren', 'zorginstellingen', 'scholen', 'retail', 'overheid', 'bedrijfsverzamelgebouwen' ],
-			'faq'             => [
+			'industries'         => [ 'kantoren', 'zorginstellingen', 'scholen', 'retail', 'overheid', 'bedrijfsverzamelgebouwen' ],
+			'faq'                => [
 				[
 					'q' => __( 'Hoe bepalen jullie de planning?', 'hds' ),
 					'a' => __( 'De planning en de frequentie stemmen wij af op uw wensen en het gebruik van de ruimtes. De werkzaamheden voeren wij uit volgens de afspraken die met u zijn gemaakt.', 'hds' ),
@@ -230,40 +230,40 @@ function hds_get_services(): array {
 					'a' => __( 'Ja. Wij maken graag een vrijblijvende offerte op maat. Tijdens de kennismaking bespreken wij uw wensen en stellen wij een passend voorstel op.', 'hds' ),
 				],
 			],
-			'seo_title'       => __( 'Reguliere Schoonmaak | Schoonmaak van kantoren en bedrijfsruimtes | Hamdoun Schoonmaak', 'hds' ),
-			'seo_description' => __( 'Reguliere schoonmaak door Hamdoun Schoonmaak. Schoonmaak van kantoren en bedrijfsruimtes, afgestemd op uw wensen. Vrijblijvende offerte aanvragen.', 'hds' ),
+			'seo_title'          => __( 'Reguliere Schoonmaak | Schoonmaak van kantoren en bedrijfsruimtes | Hamdoun Schoonmaak', 'hds' ),
+			'seo_description'    => __( 'Reguliere schoonmaak door Hamdoun Schoonmaak. Schoonmaak van kantoren en bedrijfsruimtes, afgestemd op uw wensen. Vrijblijvende offerte aanvragen.', 'hds' ),
 		],
 
-		'vloeronderhoud' => [
-			'title'           => __( 'Vloeronderhoud', 'hds' ),
-			'subtitle'        => __( 'Vakkundig vloeronderhoud voor een verzorgde en representatieve uitstraling.', 'hds' ),
-			'hero_image'      => 0,
+		'vloeronderhoud'                    => [
+			'title'              => __( 'Vloeronderhoud', 'hds' ),
+			'subtitle'           => __( 'Vakkundig vloeronderhoud voor een verzorgde en representatieve uitstraling.', 'hds' ),
+			'hero_image'         => 0,
 			'visual_break_image' => 366,
-			'eyebrow'         => __( 'Vloeronderhoud', 'hds' ),
-			'intro'           => [
-				'eyebrow'     => __( 'Onze dienst', 'hds' ),
-				'title'       => __( 'Vloeronderhoud voor verschillende soorten vloeren', 'hds' ),
-				'intro_text'  => __( 'Wij verzorgen vloeronderhoud voor de meeste soorten vloeren, waaronder graniet, natuursteen, tegels en houten vloeren.', 'hds' ),
-				'paragraphs'  => [
+			'eyebrow'            => __( 'Vloeronderhoud', 'hds' ),
+			'intro'              => [
+				'eyebrow'    => __( 'Onze dienst', 'hds' ),
+				'title'      => __( 'Vloeronderhoud voor verschillende soorten vloeren', 'hds' ),
+				'intro_text' => __( 'Wij verzorgen vloeronderhoud voor de meeste soorten vloeren, waaronder graniet, natuursteen, tegels en houten vloeren.', 'hds' ),
+				'paragraphs' => [
 					__( 'Het onderhoud bestaat uit reinigen, polijsten, boenen, behandelen en beschermen. De werkzaamheden stemmen wij af op de vloer en de wensen van de locatie.', 'hds' ),
 					__( 'Wij verzorgen vloeronderhoud voor kantoren, winkels, scholen, kinderopvang, woningen en VvE\'s.', 'hds' ),
 				],
-				'benefits'    => [
+				'benefits'   => [
 					__( 'Verschillende soorten vloeren', 'hds' ),
 					__( 'Reinigen en onderhouden', 'hds' ),
 					__( 'Polijsten en boenen', 'hds' ),
 					__( 'Behandelen en beschermen', 'hds' ),
 				],
 			],
-			'checklist'       => [
+			'checklist'          => [
 				[ 'text' => __( 'Reinigen van de vloer', 'hds' ) ],
 				[ 'text' => __( 'Polijsten van de vloer', 'hds' ) ],
 				[ 'text' => __( 'Boenen van de vloer', 'hds' ) ],
 				[ 'text' => __( 'Behandelen van de vloer', 'hds' ) ],
 				[ 'text' => __( 'Beschermen van de vloer', 'hds' ) ],
 			],
-			'industries'      => [ 'kantoren', 'winkels', 'scholen', 'kinderopvang', 'woningen', 'vve' ],
-			'faq'             => [
+			'industries'         => [ 'kantoren', 'winkels', 'scholen', 'kinderopvang', 'woningen', 'vve' ],
+			'faq'                => [
 				[
 					'q' => __( 'Voor welke soorten vloeren verzorgen jullie vloeronderhoud?', 'hds' ),
 					'a' => __( 'Wij onderhouden de meeste soorten vloeren, waaronder graniet, natuursteen, tegels en houten vloeren.', 'hds' ),
@@ -285,32 +285,32 @@ function hds_get_services(): array {
 					'a' => __( 'Ja. Wij maken graag een vrijblijvende offerte op maat. Tijdens de kennismaking bespreken wij uw wensen en stellen wij een passend voorstel op.', 'hds' ),
 				],
 			],
-			'seo_title'       => __( 'Vloeronderhoud voor verschillende soorten vloeren | Hamdoun Schoonmaak', 'hds' ),
-			'seo_description' => __( 'Vloeronderhoud door Hamdoun Schoonmaak voor graniet, natuursteen, tegels en houten vloeren. Reinigen, polijsten, boenen en beschermen. Vrijblijvende offerte.', 'hds' ),
+			'seo_title'          => __( 'Vloeronderhoud voor verschillende soorten vloeren | Hamdoun Schoonmaak', 'hds' ),
+			'seo_description'    => __( 'Vloeronderhoud door Hamdoun Schoonmaak voor graniet, natuursteen, tegels en houten vloeren. Reinigen, polijsten, boenen en beschermen. Vrijblijvende offerte.', 'hds' ),
 		],
 
-		'vve-service' => [
-			'title'           => __( 'VvE Service', 'hds' ),
-			'subtitle'        => __( 'Complete schoonmaakdiensten voor Verenigingen van Eigenaren.', 'hds' ),
-			'hero_image'      => 0,
+		'vve-service'                       => [
+			'title'              => __( 'VvE Service', 'hds' ),
+			'subtitle'           => __( 'Complete schoonmaakdiensten voor Verenigingen van Eigenaren.', 'hds' ),
+			'hero_image'         => 0,
 			'visual_break_image' => 371,
-			'eyebrow'         => __( 'VvE Service', 'hds' ),
-			'intro'           => [
-				'eyebrow'     => __( 'Onze dienst', 'hds' ),
-				'title'       => __( 'Professionele schoonmaak voor VvE\'s', 'hds' ),
-				'intro_text'  => __( 'Een schone en verzorgde woonomgeving draagt bij aan het comfort en de uitstraling van een appartementencomplex.', 'hds' ),
-				'paragraphs'  => [
+			'eyebrow'            => __( 'VvE Service', 'hds' ),
+			'intro'              => [
+				'eyebrow'    => __( 'Onze dienst', 'hds' ),
+				'title'      => __( 'Professionele schoonmaak voor VvE\'s', 'hds' ),
+				'intro_text' => __( 'Een schone en verzorgde woonomgeving draagt bij aan het comfort en de uitstraling van een appartementencomplex.', 'hds' ),
+				'paragraphs' => [
 					__( 'Met onze VvE-service verzorgen wij de schoonmaak van gemeenschappelijke ruimtes binnen appartementencomplexen en woongebouwen. Denk aan entrees, trappenhuizen, gangen en andere gedeelde ruimtes die dagelijks door bewoners worden gebruikt.', 'hds' ),
 					__( 'Wij stemmen de werkzaamheden af op het gebouw en de wensen van de VvE. Zo blijft het complex verzorgd en weten bewoners en bestuur waar zij aan toe zijn.', 'hds' ),
 				],
-				'benefits'    => [
+				'benefits'   => [
 					__( 'Schoonmaak van gemeenschappelijke ruimtes', 'hds' ),
 					__( 'Afgestemd op de wensen van de VvE', 'hds' ),
 					__( 'Geschikt voor appartementencomplexen en woongebouwen', 'hds' ),
 					__( 'Vrijblijvende offerte', 'hds' ),
 				],
 			],
-			'checklist'       => [
+			'checklist'          => [
 				[ 'text' => __( 'Schoonmaak van entrees, centrale hallen en algemene toegangsruimtes', 'hds' ) ],
 				[ 'text' => __( 'Reinigen van trappenhuizen, gangen, galerijen en portieken', 'hds' ) ],
 				[ 'text' => __( 'Stofzuigen en dweilen van vloeren in de gemeenschappelijke ruimtes', 'hds' ) ],
@@ -318,8 +318,8 @@ function hds_get_services(): array {
 				[ 'text' => __( 'Schoonmaken van ramen en glaspartijen in gemeenschappelijke ruimtes', 'hds' ) ],
 				[ 'text' => __( 'Aanvullende schoonmaak van bergingen, fietsenstallingen en technische ruimtes', 'hds' ) ],
 			],
-			'industries'      => [ 'bedrijfsverzamelgebouwen' ],
-			'faq'             => [
+			'industries'         => [ 'bedrijfsverzamelgebouwen' ],
+			'faq'                => [
 				[
 					'q' => __( 'Welke ruimtes worden binnen een VvE-complex schoongemaakt?', 'hds' ),
 					'a' => __( 'Wij reinigen de gemeenschappelijke ruimtes binnen het complex: entrees, centrale hallen, trappenhuizen, gangen, galerijen en portieken. Optioneel kunnen ook bergingen, fietsenstallingen en technische ruimtes worden meegenomen in het schoonmaakplan.', 'hds' ),
@@ -341,32 +341,32 @@ function hds_get_services(): array {
 					'a' => __( 'Ja, wij maken graag een vrijblijvende offerte op maat voor uw VvE. Tijdens een kennismaking bekijken wij het complex, bespreken we de wensen en stellen we een passend schoonmaakplan op.', 'hds' ),
 				],
 			],
-			'seo_title'       => __( 'VvE Service | Professionele schoonmaak voor VvE\'s | Hamdoun Schoonmaak', 'hds' ),
-			'seo_description' => __( 'Professionele VvE-schoonmaak door Hamdoun Schoonmaak voor gemeenschappelijke ruimtes in appartementencomplexen en woongebouwen. Afgestemd op uw VvE.', 'hds' ),
+			'seo_title'          => __( 'VvE Service | Professionele schoonmaak voor VvE\'s | Hamdoun Schoonmaak', 'hds' ),
+			'seo_description'    => __( 'Professionele VvE-schoonmaak door Hamdoun Schoonmaak voor gemeenschappelijke ruimtes in appartementencomplexen en woongebouwen. Afgestemd op uw VvE.', 'hds' ),
 		],
 
-		'oplevering-schoonmaak' => [
-			'title'           => __( 'Oplevering Schoonmaak', 'hds' ),
-			'subtitle'        => __( 'Grondige opleverschoonmaak na bouw, verbouwing en renovatie.', 'hds' ),
-			'hero_image'      => 0,
+		'oplevering-schoonmaak'             => [
+			'title'              => __( 'Oplevering Schoonmaak', 'hds' ),
+			'subtitle'           => __( 'Grondige opleverschoonmaak na bouw, verbouwing en renovatie.', 'hds' ),
+			'hero_image'         => 0,
 			'visual_break_image' => 367,
-			'eyebrow'         => __( 'Oplevering Schoonmaak', 'hds' ),
-			'intro'           => [
-				'eyebrow'     => __( 'Onze dienst', 'hds' ),
-				'title'       => __( 'Opleverschoonmaak na bouw en verbouwing', 'hds' ),
-				'intro_text'  => __( 'Een opleverschoonmaak zorgt ervoor dat uw pand schoon wordt opgeleverd na bouw- of verbouwingswerkzaamheden.', 'hds' ),
-				'paragraphs'  => [
+			'eyebrow'            => __( 'Oplevering Schoonmaak', 'hds' ),
+			'intro'              => [
+				'eyebrow'    => __( 'Onze dienst', 'hds' ),
+				'title'      => __( 'Opleverschoonmaak na bouw en verbouwing', 'hds' ),
+				'intro_text' => __( 'Een opleverschoonmaak zorgt ervoor dat uw pand schoon wordt opgeleverd na bouw- of verbouwingswerkzaamheden.', 'hds' ),
+				'paragraphs' => [
 					__( 'Na een bouwproject, verbouwing of renovatie blijft er vaak bouwstof en vuil achter. Onze opleverschoonmaak verwijdert deze resten, zodat uw pand schoon wordt opgeleverd.', 'hds' ),
 					__( 'Wij stemmen de opleverschoonmaak af op uw projectplanning en de aard van het pand. Zo is het pand schoon op het moment van oplevering.', 'hds' ),
 				],
-				'benefits'    => [
+				'benefits'   => [
 					__( 'Reiniging na bouw, verbouwing en renovatie', 'hds' ),
 					__( 'Verwijderen van bouwstof en bouwresten', 'hds' ),
 					__( 'Afgestemd op uw opleverschema', 'hds' ),
 					__( 'Vrijblijvende offerte', 'hds' ),
 				],
 			],
-			'checklist'       => [
+			'checklist'          => [
 				[ 'text' => __( 'Verwijderen van bouwstof, cementresten, kit- en verfspatten', 'hds' ) ],
 				[ 'text' => __( 'Reinigen en stofvrij maken van vloeren, plinten, kozijnen, deuren en vensterbanken', 'hds' ) ],
 				[ 'text' => __( 'Glasbewassing van ramen, zowel binnen als buiten', 'hds' ) ],
@@ -374,8 +374,8 @@ function hds_get_services(): array {
 				[ 'text' => __( 'Schoonmaken van radiatoren, ventilatieroosters, stopcontacten en lichtschakelaars', 'hds' ) ],
 				[ 'text' => __( 'Nazorg en eventuele correctierondes', 'hds' ) ],
 			],
-			'industries'      => [ 'kantoren', 'zorginstellingen', 'scholen', 'retail', 'overheid', 'bedrijfsverzamelgebouwen' ],
-			'faq'             => [
+			'industries'         => [ 'kantoren', 'zorginstellingen', 'scholen', 'retail', 'overheid', 'bedrijfsverzamelgebouwen' ],
+			'faq'                => [
 				[
 					'q' => __( 'Wanneer wordt een opleverschoonmaak uitgevoerd?', 'hds' ),
 					'a' => __( 'Een opleverschoonmaak wordt uitgevoerd na afronding van bouw-, verbouwings- of renovatiewerkzaamheden, vlak voor de sleuteloverdracht. Dit kan ook na een verhuizing of bij de oplevering van een nieuw pand.', 'hds' ),
@@ -393,40 +393,40 @@ function hds_get_services(): array {
 					'a' => __( 'Ja. Wij maken graag een vrijblijvende offerte op maat. Tijdens de kennismaking bespreken wij uw project en stellen wij een passend voorstel op.', 'hds' ),
 				],
 			],
-			'seo_title'       => __( 'Oplevering Schoonmaak | Opleverschoonmaak na bouw en verbouwing | Hamdoun Schoonmaak', 'hds' ),
-			'seo_description' => __( 'Opleverschoonmaak door Hamdoun Schoonmaak na bouw, verbouwing of renovatie. Verwijderen van bouwstof en reinigen van vloeren, ramen en sanitair. Vraag een offerte aan.', 'hds' ),
+			'seo_title'          => __( 'Oplevering Schoonmaak | Opleverschoonmaak na bouw en verbouwing | Hamdoun Schoonmaak', 'hds' ),
+			'seo_description'    => __( 'Opleverschoonmaak door Hamdoun Schoonmaak na bouw, verbouwing of renovatie. Verwijderen van bouwstof en reinigen van vloeren, ramen en sanitair. Vraag een offerte aan.', 'hds' ),
 		],
 
 		'scholen-en-kinderopvang-reiniging' => [
-			'title'           => __( 'Scholen en Kinderopvang reiniging', 'hds' ),
-			'subtitle'        => __( 'Schoonmaak voor scholen en kinderopvanglocaties in de provincie Groningen, afgestemd op het gebruik van de ruimtes.', 'hds' ),
-			'card_excerpt'    => __( 'Schoonmaak voor scholen en kinderopvanglocaties, afgestemd op het gebruik van de ruimtes.', 'hds' ),
-			'hero_image'      => 0,
+			'title'              => __( 'Scholen en Kinderopvang reiniging', 'hds' ),
+			'subtitle'           => __( 'Schoonmaak voor scholen en kinderopvanglocaties in de provincie Groningen, afgestemd op het gebruik van de ruimtes.', 'hds' ),
+			'card_excerpt'       => __( 'Schoonmaak voor scholen en kinderopvanglocaties, afgestemd op het gebruik van de ruimtes.', 'hds' ),
+			'hero_image'         => 0,
 			'visual_break_image' => 363,
-			'eyebrow'         => __( 'Scholen en kinderopvang', 'hds' ),
-			'intro'           => [
-				'eyebrow'     => __( 'Onze dienst', 'hds' ),
-				'title'       => __( 'Schoonmaak voor scholen en kinderopvang', 'hds' ),
-				'intro_text'  => __( 'Een schone omgeving draagt bij aan een prettige leer- en speelomgeving.', 'hds' ),
-				'paragraphs'  => [
+			'eyebrow'            => __( 'Scholen en kinderopvang', 'hds' ),
+			'intro'              => [
+				'eyebrow'    => __( 'Onze dienst', 'hds' ),
+				'title'      => __( 'Schoonmaak voor scholen en kinderopvang', 'hds' ),
+				'intro_text' => __( 'Een schone omgeving draagt bij aan een prettige leer- en speelomgeving.', 'hds' ),
+				'paragraphs' => [
 					__( 'Wij hebben praktische ervaring met schoonmaakwerk in scholen en kinderopvanglocaties. Deze ervaring hebben wij opgedaan in het basisonderwijs, het voortgezet onderwijs en in de kinderopvang.', 'hds' ),
 					__( 'Onze medewerkers voeren de werkzaamheden zorgvuldig uit volgens de afspraken die wij met de locatie hebben gemaakt. Zo blijft de omgeving schoon en verzorgd voor kinderen, medewerkers en bezoekers.', 'hds' ),
 				],
-				'benefits'    => [
+				'benefits'   => [
 					__( 'Ervaring met basisscholen en middelbare scholen', 'hds' ),
 					__( 'Ervaring met kinderopvang', 'hds' ),
 					__( 'Schoonmaak volgens de gemaakte afspraken', 'hds' ),
 					__( 'Vrijblijvende offerte', 'hds' ),
 				],
 			],
-			'checklist'       => [
+			'checklist'          => [
 				[ 'text' => __( 'Reiniging van de klaslokalen, waar kinderen en docenten gebruik van maken', 'hds' ) ],
 				[ 'text' => __( 'Schoonmaak van de sanitaire ruimtes, zoals toiletten en wastafels', 'hds' ) ],
 				[ 'text' => __( 'Reiniging van de speelruimtes, waar kinderen spelen en verblijven', 'hds' ) ],
 				[ 'text' => __( 'Schoonmaak van de gangen binnen de locatie', 'hds' ) ],
 			],
-			'industries'      => [ 'basisscholen', 'middelbare-scholen', 'kinderopvang' ],
-			'faq'             => [
+			'industries'         => [ 'basisscholen', 'middelbare-scholen', 'kinderopvang' ],
+			'faq'                => [
 				[
 					'q' => __( 'Voor welke locaties is deze schoonmaak bedoeld?', 'hds' ),
 					'a' => __( 'Voor basisscholen, middelbare scholen en kinderopvanglocaties. Wij hebben in deze omgevingen praktische schoonmaakervaring opgedaan.', 'hds' ),
@@ -444,8 +444,8 @@ function hds_get_services(): array {
 					'a' => __( 'Ja. Wij maken graag een vrijblijvende offerte op maat. Tijdens de kennismaking bespreken wij uw wensen en stellen wij een passend voorstel op.', 'hds' ),
 				],
 			],
-			'seo_title'       => __( 'Schoonmaak van scholen en kinderopvang | Hamdoun Schoonmaak', 'hds' ),
-			'seo_description' => __( 'Schoonmaak van scholen en kinderopvang door Hamdoun Schoonmaak. Reiniging van klaslokalen, sanitair, speelruimtes en gangen. Afgestemd op uw locatie.', 'hds' ),
+			'seo_title'          => __( 'Schoonmaak van scholen en kinderopvang | Hamdoun Schoonmaak', 'hds' ),
+			'seo_description'    => __( 'Schoonmaak van scholen en kinderopvang door Hamdoun Schoonmaak. Reiniging van klaslokalen, sanitair, speelruimtes en gangen. Afgestemd op uw locatie.', 'hds' ),
 		],
 	];
 }
