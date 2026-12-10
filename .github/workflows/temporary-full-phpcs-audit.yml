@@ -1,0 +1,72 @@
+name: Temporary Full Theme PHPCS Audit
+
+on:
+  push:
+    branches:
+      - feature/hds-content-manager
+
+permissions:
+  contents: read
+
+jobs:
+  full-theme-audit:
+    name: Audit full HDS theme without changing files
+    if: github.ref == 'refs/heads/feature/hds-content-manager'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@v5
+        with:
+          ref: feature/hds-content-manager
+          fetch-depth: 0
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Run read-only PHPCS audit across the full theme
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          vendor/bin/phpcs --standard=phpcs.xml --report=json > "$RUNNER_TEMP/phpcs-full.json"
+          PHPCS_EXIT=$?
+          set -e
+          if [[ "$PHPCS_EXIT" -gt 2 ]]; then
+            echo "PHPCS failed unexpectedly with exit code $PHPCS_EXIT."
+            exit "$PHPCS_EXIT"
+          fi
+          php -r '
+            $data = json_decode( file_get_contents( $argv[1] ), true );
+            if ( ! is_array( $data ) ) {
+              fwrite( STDERR, "Could not parse PHPCS JSON report.\n" );
+              exit( 2 );
+            }
+            $totals = $data["totals"] ?? [];
+            printf(
+              "FULL THEME TOTALS: %d errors, %d warnings.\n",
+              (int) ( $totals["errors"] ?? 0 ),
+              (int) ( $totals["warnings"] ?? 0 )
+            );
+            $files = $data["files"] ?? [];
+            uasort(
+              $files,
+              static function ( $a, $b ) {
+                return ( (int) ( $b["errors"] ?? 0 ) ) <=> ( (int) ( $a["errors"] ?? 0 ) );
+              }
+            );
+            foreach ( $files as $file => $details ) {
+              $errors = (int) ( $details["errors"] ?? 0 );
+              $warnings = (int) ( $details["warnings"] ?? 0 );
+              if ( $errors > 0 || $warnings > 0 ) {
+                printf( "%3d errors | %3d warnings | %s\n", $errors, $warnings, $file );
+              }
+            }
+            exit( 0 );
+          ' "$RUNNER_TEMP/phpcs-full.json"
