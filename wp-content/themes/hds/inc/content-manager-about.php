@@ -218,11 +218,19 @@ add_action( 'admin_menu', 'hds_about_content_register_menu' );
  * @return void
  */
 function hds_about_content_save(): void {
-	if ( ! isset( $_POST['hds_about_content_action'] ) || 'save_about_content' !== sanitize_key( wp_unslash( $_POST['hds_about_content_action'] ) ) ) {
-		return; }
 	if ( ! current_user_can( 'edit_hds_content' ) ) {
-		wp_die( esc_html__( 'U heeft geen toestemming om deze inhoud te wijzigen.', 'hds' ) ); }
+		wp_die( esc_html__( 'U heeft geen toestemming om deze inhoud te wijzigen.', 'hds' ) );
+	}
+
+	if ( ! isset( $_POST['hds_about_content_nonce'] ) ) {
+		return;
+	}
+
 	check_admin_referer( 'hds_save_about_content', 'hds_about_content_nonce' );
+
+	if ( ! isset( $_POST['hds_about_content_action'] ) || 'save_about_content' !== sanitize_key( wp_unslash( $_POST['hds_about_content_action'] ) ) ) {
+		return;
+	}
 	$values = [];
 	foreach ( hds_about_content_fields() as $key => $field ) {
 		if ( isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ) {
@@ -265,7 +273,7 @@ function hds_about_content_render_page(): void {
 		<h1><?php esc_html_e( 'Over HDS en Kwaliteit & Veiligheid beheren', 'hds' ); ?></h1>
 		<p><?php esc_html_e( 'Wijzig teksten en lijsten. De volgorde en vormgeving van de paginaonderdelen blijven vast. Gebruik één regel per item en titel || beschrijving voor kaarten, stappen en vragen.', 'hds' ); ?></p>
 		<?php
-		if ( isset( $_GET['updated'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['updated'] ) ) ) :
+		if ( '1' === filter_input( INPUT_GET, 'updated', FILTER_SANITIZE_NUMBER_INT ) ) :
 			?>
 			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Inhoud is opgeslagen.', 'hds' ); ?></p></div><?php endif; ?>
 		<form method="post" action="">
