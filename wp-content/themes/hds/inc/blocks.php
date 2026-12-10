@@ -473,9 +473,9 @@ function hds_render_contact_info( array $attributes, string $content, \WP_Block 
  *   - 'grid'  — full card grid with logo + name + external link (referenties page)
  *   - 'strip' — compact homepage logo strip with a CTA button
  *
- * @param array    $attributes Block attributes.
- * @param string   $content    Saved block content.
- * @param \WP_Block|null $block Block instance.
+ * @param array          $attributes Block attributes.
+ * @param string         $content    Saved block content.
+ * @param \WP_Block|null $block      Block instance.
  */
 function hds_render_client_logos( array $attributes = array(), string $content = '', ?\WP_Block $block = null ): string {
 	$variant = $attributes['variant'] ?? 'grid';
