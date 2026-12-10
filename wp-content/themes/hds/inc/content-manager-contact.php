@@ -125,10 +125,6 @@ function hds_contact_content( string $key ): string {
  * @return void
  */
 function hds_contact_content_save(): void {
-	if ( ! current_user_can( 'edit_hds_content' ) ) {
-		wp_die( esc_html__( 'U heeft geen toestemming om deze inhoud te wijzigen.', 'hds' ) );
-	}
-
 	if ( ! isset( $_POST['hds_contact_content_nonce'] ) ) {
 		return;
 	}
@@ -137,6 +133,10 @@ function hds_contact_content_save(): void {
 
 	if ( ! isset( $_POST['hds_contact_content_action'] ) || 'save' !== sanitize_key( wp_unslash( $_POST['hds_contact_content_action'] ) ) ) {
 		return;
+	}
+
+	if ( ! current_user_can( 'edit_hds_content' ) ) {
+		wp_die( esc_html__( 'U heeft geen toestemming om deze inhoud te wijzigen.', 'hds' ) );
 	}
 	foreach ( hds_contact_content_fields() as $key => $field ) {
 		if ( isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ) {
