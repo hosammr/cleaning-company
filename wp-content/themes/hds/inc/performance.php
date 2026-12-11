@@ -15,6 +15,9 @@
  * and capability-gated to users with `unfiltered_html` — in
  * inc/setup.php via hds_allow_svg_uploads(). Adding it here too would
  * bypass that gate.
+ *
+ * @param array $mimes Allowed upload MIME types.
+ * @return array Updated MIME types.
  */
 function hds_add_webp_support( array $mimes ): array {
 	$mimes['webp'] = 'image/webp';
@@ -33,6 +36,10 @@ add_filter( 'wp_editor_set_quality', 'hds_image_quality' );
 
 /**
  * Ensure responsive image attributes include WebP.
+ *
+ * @param array $sizes Image sizes.
+ * @param array $size  Requested image size.
+ * @return array Image sizes.
  */
 function hds_responsive_image_sizes( array $sizes, array $size ): array {
 	return $sizes;
@@ -242,19 +249,22 @@ function hds_below_fold_webp_source( int $attachment_id, string $size ): string 
 
 /**
  * Add fetchpriority="high" to LCP image (first contentful image on page).
+ *
+ * @param string $content Post content.
+ * @return string Updated post content.
  */
 function hds_add_fetchpriority( string $content ): string {
 	if ( is_admin() ) {
 		return $content;
 	}
 
-	// Add fetchpriority="high" to the first large image in the content
-	$count = 0;
+	// Add fetchpriority="high" to the first large image in the content.
+	$count   = 0;
 	$content = preg_replace_callback(
 		'/<img\s([^>]*?)>/i',
 		function ( $matches ) use ( &$count ) {
 			$count++;
-			if ( $count === 1 && ! str_contains( $matches[0], 'fetchpriority' ) && ! str_contains( $matches[0], 'loading="lazy"' ) ) {
+			if ( 1 === $count && ! str_contains( $matches[0], 'fetchpriority' ) && ! str_contains( $matches[0], 'loading="lazy"' ) ) {
 				return str_replace( '<img ', '<img fetchpriority="high" ', $matches[0] );
 			}
 			return $matches[0];
@@ -269,6 +279,9 @@ add_filter( 'the_content', 'hds_add_fetchpriority' );
 
 /**
  * Ensure all images have explicit width/height to prevent CLS.
+ *
+ * @param string $content Post content.
+ * @return string Unchanged post content.
  */
 function hds_ensure_image_dimensions( string $content ): string {
 	return $content;
@@ -282,7 +295,9 @@ function hds_cache_control_headers(): void {
 		return;
 	}
 
-	$request_uri = $_SERVER['REQUEST_URI'] ?? '';
+	$request_uri = isset( $_SERVER['REQUEST_URI'] )
+		? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) )
+		: '';
 
 	if ( preg_match( '/\.(css|js|woff2?|ttf|svg|png|jpg|jpeg|webp|gif|ico)$/i', $request_uri ) ) {
 		if ( str_contains( $request_uri, '.' . HDS_VERSION . '.' ) ) {
@@ -309,6 +324,9 @@ add_action( 'after_switch_theme', 'hds_flush_object_cache' );
 
 /**
  * Optimized excerpt length.
+ *
+ * @param int $length Default excerpt length.
+ * @return int Updated excerpt length.
  */
 function hds_excerpt_length( int $length ): int {
 	return 30;
@@ -317,6 +335,9 @@ add_filter( 'excerpt_length', 'hds_excerpt_length' );
 
 /**
  * Custom excerpt more string.
+ *
+ * @param string $more Default excerpt more string.
+ * @return string Updated excerpt more string.
  */
 function hds_excerpt_more( string $more ): string {
 	return '&hellip;';
@@ -325,6 +346,9 @@ add_filter( 'excerpt_more', 'hds_excerpt_more' );
 
 /**
  * Limit heartbeat API frequency for performance.
+ *
+ * @param array $settings Heartbeat settings.
+ * @return array Updated heartbeat settings.
  */
 function hds_heartbeat_settings( array $settings ): array {
 	if ( ! is_admin() ) {
@@ -336,6 +360,9 @@ add_filter( 'heartbeat_settings', 'hds_heartbeat_settings' );
 
 /**
  * Disable self-pingbacks (performance + security).
+ *
+ * @param array $links Pingback links.
+ * @return void
  */
 function hds_disable_self_pingbacks( array &$links ): void {
 	$home_url = home_url();

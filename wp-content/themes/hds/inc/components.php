@@ -441,12 +441,7 @@ function hds_render_usp_grid( array $items, string $heading, string $subtitle = 
  * @return string Trust strip section HTML.
  */
 function hds_render_trust_strip(): string {
-	$items = array(
-		__( 'Vast opgeleid personeel', 'hds' ),
-		__( 'Betrouwbaar en flexibel', 'hds' ),
-		__( 'Eén vast aanspreekpunt', 'hds' ),
-		__( 'Actief in de provincie Groningen', 'hds' ),
-	);
+	$items = function_exists( 'hds_home_content_lines' ) ? hds_home_content_lines( 'trust_items' ) : array( __( 'Vast opgeleid personeel', 'hds' ), __( 'Betrouwbaar en flexibel', 'hds' ), __( 'Eén vast aanspreekpunt', 'hds' ), __( 'Actief in de provincie Groningen', 'hds' ) );
 
 	ob_start();
 	?>
@@ -476,13 +471,7 @@ function hds_render_trust_strip(): string {
  * @return string Why section HTML.
  */
 function hds_render_why_section(): string {
-	$benefits = array(
-		__( 'Vakbekwaam en ervaren team', 'hds' ),
-		__( 'Persoonlijk contact en korte lijnen', 'hds' ),
-		__( 'Flexibele inzet voor uw situatie', 'hds' ),
-		__( 'Professionele en verzorgde uitvoering', 'hds' ),
-		__( 'Duurzame dienstverlening', 'hds' ),
-	);
+	$benefits = function_exists( 'hds_home_content_lines' ) ? hds_home_content_lines( 'why_benefits' ) : array( __( 'Vakbekwaam en ervaren team', 'hds' ), __( 'Persoonlijk contact en korte lijnen', 'hds' ), __( 'Flexibele inzet voor uw situatie', 'hds' ), __( 'Professionele en verzorgde uitvoering', 'hds' ), __( 'Duurzame dienstverlening', 'hds' ) );
 
 	$image_url = home_url( '/wp-content/uploads/2026/08/Bedrijf.png' );
 	$bedrijf_image_id = attachment_url_to_postid( $image_url );
@@ -493,9 +482,9 @@ function hds_render_why_section(): string {
 		<div class="container">
 			<div class="hds-why-grid">
 				<div class="hds-why-content">
-					<p class="hds-why-eyebrow"><?php esc_html_e( 'Waarom Hamdoun Schoonmaak', 'hds' ); ?></p>
-					<h2 class="hds-why-heading"><?php esc_html_e( 'Uw betrouwbare schoonmaakpartner in Groningen', 'hds' ); ?></h2>
-					<p class="hds-why-text"><?php esc_html_e( 'Daarom kiezen bedrijven in de provincie Groningen voor Hamdoun Schoonmaak als vaste schoonmaakpartner.', 'hds' ); ?></p>
+					<p class="hds-why-eyebrow"><?php echo esc_html( hds_home_content( 'why_eyebrow' ) ); ?></p>
+					<h2 class="hds-why-heading"><?php echo esc_html( hds_home_content( 'why_title' ) ); ?></h2>
+					<p class="hds-why-text"><?php echo esc_html( hds_home_content( 'why_text' ) ); ?></p>
 					<ul class="hds-why-benefits">
 						<?php foreach ( $benefits as $benefit ) : ?>
 							<li class="hds-why-benefits__item">
@@ -506,7 +495,7 @@ function hds_render_why_section(): string {
 					</ul>
 					<p class="hds-why-cta">
 						<a class="btn btn--primary" href="<?php echo esc_url( home_url( '/over-hds/' ) ); ?>">
-							<?php esc_html_e( 'Meer over Hamdoun', 'hds' ); ?>
+							<?php echo esc_html( hds_home_content( 'why_link_text' ) ); ?>
 							<span aria-hidden="true">&rarr;</span>
 						</a>
 					</p>
@@ -581,13 +570,27 @@ function hds_render_quality_section(): string {
 		),
 	);
 
+	if ( function_exists( 'hds_home_content_pairs' ) ) {
+		$editable_cards = hds_home_content_pairs( 'quality_cards' );
+		$default_icons  = array_column( $blocks, 'icon' );
+		$blocks         = [];
+
+		foreach ( $editable_cards as $index => $editable_card ) {
+			$blocks[] = [
+				'icon'  => $default_icons[ $index ] ?? $default_icons[0],
+				'title' => $editable_card['title'],
+				'desc'  => $editable_card['desc'],
+			];
+		}
+	}
+
 	ob_start();
 	?>
 	<section class="hds-quality-section">
 		<div class="container">
 			<div class="section-header section-header--center hds-quality-header">
-				<h2 class="section-header__heading"><?php esc_html_e( 'Kwaliteit die u kunt vertrouwen', 'hds' ); ?></h2>
-				<p class="section-header__subtitle"><?php esc_html_e( 'Kwaliteit en veiligheid staan centraal in onze werkwijze. Ons team is vakbekwaam en opgeleid en werkt volgens een duidelijke aanpak.', 'hds' ); ?></p>
+				<h2 class="section-header__heading"><?php echo esc_html( hds_home_content( 'quality_title' ) ); ?></h2>
+				<p class="section-header__subtitle"><?php echo esc_html( hds_home_content( 'quality_subtitle' ) ); ?></p>
 			</div>
 			<div class="hds-quality-grid">
 				<?php foreach ( $blocks as $block ) : ?>
@@ -600,7 +603,7 @@ function hds_render_quality_section(): string {
 			</div>
 			<p class="hds-quality-cta">
 				<a class="btn btn--white" href="<?php echo esc_url( home_url( '/kwaliteit-en-veiligheid/' ) ); ?>">
-					<?php esc_html_e( 'Meer over kwaliteit & veiligheid', 'hds' ); ?>
+					<?php echo esc_html( hds_home_content( 'quality_link_text' ) ); ?>
 					<span aria-hidden="true">&rarr;</span>
 				</a>
 			</p>
@@ -642,8 +645,8 @@ function hds_render_service_gallery(): string {
 	<section class="hds-slider-section" aria-labelledby="hds-slider-heading">
 		<div class="container">
 			<div class="section-header section-header--center">
-				<p class="section-header__eyebrow"><?php esc_html_e( 'Onze diensten', 'hds' ); ?></p>
-				<h2 class="section-header__heading" id="hds-slider-heading"><?php esc_html_e( 'Onze schoonmaakdiensten in beeld', 'hds' ); ?></h2>
+				<p class="section-header__eyebrow"><?php echo esc_html( hds_home_content( 'gallery_eyebrow' ) ); ?></p>
+				<h2 class="section-header__heading" id="hds-slider-heading"><?php echo esc_html( hds_home_content( 'gallery_title' ) ); ?></h2>
 			</div>
 			<div class="hds-slider">
 				<div class="hds-slider__viewport" tabindex="0" role="region" aria-roledescription="<?php esc_attr_e( 'carrousel', 'hds' ); ?>" aria-label="<?php esc_attr_e( 'Onze schoonmaakdiensten in beeld', 'hds' ); ?>">
@@ -993,9 +996,9 @@ function hds_render_branding_video_section(): string {
 		<div class="container">
 			<div class="hds-branding-video__grid">
 				<div class="hds-branding-video__content">
-					<p class="hds-branding-video__eyebrow"><?php esc_html_e( 'Onze identiteit', 'hds' ); ?></p>
-					<h2 id="hds-branding-video-heading" class="hds-branding-video__heading"><?php esc_html_e( 'Vakmanschap begint met aandacht voor detail', 'hds' ); ?></h2>
-					<p class="hds-branding-video__text"><?php esc_html_e( 'Bij Hamdoun staat kwaliteit centraal. Van het kleinste detail tot onze professionele uitstraling.', 'hds' ); ?></p>
+					<p class="hds-branding-video__eyebrow"><?php echo esc_html( hds_home_content( 'video_eyebrow' ) ); ?></p>
+					<h2 id="hds-branding-video-heading" class="hds-branding-video__heading"><?php echo esc_html( hds_home_content( 'video_title' ) ); ?></h2>
+					<p class="hds-branding-video__text"><?php echo esc_html( hds_home_content( 'video_text' ) ); ?></p>
 				</div>
 				<div class="hds-branding-video__media">
 					<video

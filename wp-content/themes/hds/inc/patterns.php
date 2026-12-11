@@ -13,13 +13,13 @@ function hds_register_block_patterns(): void {
 		return;
 	}
 
-	// CTA Banner
+	// CTA Banner.
 	register_block_pattern(
 		'hds/cta-banner',
 		[
-			'title'       => __( 'CTA Banner', 'hds' ),
-			'categories'  => [ 'hds-patterns' ],
-			'content'     => '<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|16","bottom":"var:preset|spacing|16","left":"var:preset|spacing|4","right":"var:preset|spacing|4"}},"color":{"background":"#1a73e8"}},"className":"is-style-banner","layout":{"type":"constrained"}} -->
+			'title'      => __( 'CTA Banner', 'hds' ),
+			'categories' => [ 'hds-patterns' ],
+			'content'    => '<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|16","bottom":"var:preset|spacing|16","left":"var:preset|spacing|4","right":"var:preset|spacing|4"}},"color":{"background":"#1a73e8"}},"className":"is-style-banner","layout":{"type":"constrained"}} -->
 <div class="wp-block-group is-style-banner has-background" style="background-color:#1a73e8;padding-top:var(--wp--preset--spacing--16);padding-right:var(--wp--preset--spacing--4);padding-bottom:var(--wp--preset--spacing--16);padding-left:var(--wp--preset--spacing--4)">
 <!-- wp:heading {"textAlign":"center","level":2,"textColor":"white"} -->
 <h2 class="wp-block-heading has-text-align-center has-white-color has-text-color">Wilt u een vrijblijvende offerte? Wij denken graag met u mee.</h2>
@@ -36,13 +36,13 @@ function hds_register_block_patterns(): void {
 		]
 	);
 
-	// Hero Section
+	// Hero Section.
 	register_block_pattern(
 		'hds/hero-section',
 		[
-			'title'       => __( 'Hero Section', 'hds' ),
-			'categories'  => [ 'hds-patterns' ],
-			'content'     => '<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|20","bottom":"var:preset|spacing|20","left":"var:preset|spacing|4","right":"var:preset|spacing|4"}}},"className":"hero-section","layout":{"type":"constrained"}} -->
+			'title'      => __( 'Hero Section', 'hds' ),
+			'categories' => [ 'hds-patterns' ],
+			'content'    => '<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|20","bottom":"var:preset|spacing|20","left":"var:preset|spacing|4","right":"var:preset|spacing|4"}}},"className":"hero-section","layout":{"type":"constrained"}} -->
 <div class="wp-block-group hero-section" style="padding-top:var(--wp--preset--spacing--20);padding-right:var(--wp--preset--spacing--4);padding-bottom:var(--wp--preset--spacing--20);padding-left:var(--wp--preset--spacing--4)">
 <!-- wp:heading {"anchor":"hero-heading","level":1} -->
 <h1 class="wp-block-heading" id="hero-heading">Een schone omgeving maakt het verschil</h1>
@@ -65,13 +65,13 @@ function hds_register_block_patterns(): void {
 		]
 	);
 
-	// USP Grid
+	// USP Grid.
 	register_block_pattern(
 		'hds/usp-grid',
 		[
-			'title'       => __( 'USP Grid', 'hds' ),
-			'categories'  => [ 'hds-patterns' ],
-			'content'     => '<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|16","bottom":"var:preset|spacing|16"}}},"className":"usp-grid","layout":{"type":"constrained"}} -->
+			'title'      => __( 'USP Grid', 'hds' ),
+			'categories' => [ 'hds-patterns' ],
+			'content'    => '<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|16","bottom":"var:preset|spacing|16"}}},"className":"usp-grid","layout":{"type":"constrained"}} -->
 <div class="wp-block-group usp-grid" style="padding-top:var(--wp--preset--spacing--16);padding-bottom:var(--wp--preset--spacing--16)">
 <!-- wp:heading {"textAlign":"center"} -->
 <h2 class="wp-block-heading has-text-align-center">Waarom Hamdoun Schoonmaak?</h2>
@@ -136,13 +136,13 @@ function hds_register_block_patterns(): void {
 		]
 	);
 
-	// Content with Image
+	// Content with Image.
 	register_block_pattern(
 		'hds/content-with-image',
 		[
-			'title'       => __( 'Content with Image', 'hds' ),
-			'categories'  => [ 'hds-patterns' ],
-			'content'     => '<!-- wp:columns {"style":{"spacing":{"padding":{"top":"var:preset|spacing|12","bottom":"var:preset|spacing|12"}}}} -->
+			'title'      => __( 'Content with Image', 'hds' ),
+			'categories' => [ 'hds-patterns' ],
+			'content'    => '<!-- wp:columns {"style":{"spacing":{"padding":{"top":"var:preset|spacing|12","bottom":"var:preset|spacing|12"}}}} -->
 <div class="wp-block-columns" style="padding-top:var(--wp--preset--spacing--12);padding-bottom:var(--wp--preset--spacing--12)">
 <!-- wp:column {"width":"50%"} -->
 <div class="wp-block-column" style="flex-basis:50%">
@@ -166,13 +166,13 @@ function hds_register_block_patterns(): void {
 		]
 	);
 
-	// Cross-Sell Services
+	// Cross-Sell Services.
 	register_block_pattern(
 		'hds/cross-sell-services',
 		[
-			'title'       => __( 'Cross-Sell Services', 'hds' ),
-			'categories'  => [ 'hds-patterns' ],
-			'content'     => '<!-- wp:group {"className":"cross-sell-section","style":{"spacing":{"padding":{"top":"var:preset|spacing|16","bottom":"var:preset|spacing|16"}}},"layout":{"type":"constrained"}} -->
+			'title'      => __( 'Cross-Sell Services', 'hds' ),
+			'categories' => [ 'hds-patterns' ],
+			'content'    => '<!-- wp:group {"className":"cross-sell-section","style":{"spacing":{"padding":{"top":"var:preset|spacing|16","bottom":"var:preset|spacing|16"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group cross-sell-section" style="padding-top:var(--wp--preset--spacing--16);padding-bottom:var(--wp--preset--spacing--16)">
 <!-- wp:heading {"textAlign":"center"} -->
 <h2 class="wp-block-heading has-text-align-center">Gerelateerde diensten</h2>
@@ -185,13 +185,13 @@ function hds_register_block_patterns(): void {
 		]
 	);
 
-	// Contact Info Block
+	// Contact Info Block.
 	register_block_pattern(
 		'hds/contact-info-block',
 		[
-			'title'       => __( 'Contact Info Block', 'hds' ),
-			'categories'  => [ 'hds-patterns' ],
-			'content'     => '<!-- wp:group {"className":"contact-info-block","layout":{"type":"constrained"}} -->
+			'title'      => __( 'Contact Info Block', 'hds' ),
+			'categories' => [ 'hds-patterns' ],
+			'content'    => '<!-- wp:group {"className":"contact-info-block","layout":{"type":"constrained"}} -->
 <div class="wp-block-group contact-info-block">
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Contactgegevens</h3>
@@ -206,9 +206,9 @@ function hds_register_block_patterns(): void {
 	register_block_pattern(
 		'hds/404-content',
 		[
-			'title'       => __( '404 Content', 'hds' ),
-			'categories'  => [ 'hds-patterns' ],
-			'content'     => '<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|20","bottom":"var:preset|spacing|20","left":"var:preset|spacing|4","right":"var:preset|spacing|4"}}},"className":"error-404-content","layout":{"type":"constrained"}} -->
+			'title'      => __( '404 Content', 'hds' ),
+			'categories' => [ 'hds-patterns' ],
+			'content'    => '<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|20","bottom":"var:preset|spacing|20","left":"var:preset|spacing|4","right":"var:preset|spacing|4"}}},"className":"error-404-content","layout":{"type":"constrained"}} -->
 <div class="wp-block-group error-404-content" style="padding-top:var(--wp--preset--spacing--20);padding-right:var(--wp--preset--spacing--4);padding-bottom:var(--wp--preset--spacing--20);padding-left:var(--wp--preset--spacing--4)">
 <!-- wp:heading {"level":1} -->
 <h1 class="wp-block-heading">Pagina niet gevonden</h1>
@@ -221,13 +221,13 @@ function hds_register_block_patterns(): void {
 		]
 	);
 
-	// FAQ Starter
+	// FAQ Starter.
 	register_block_pattern(
 		'hds/faq-starter',
 		[
-			'title'       => __( 'FAQ Starter', 'hds' ),
-			'categories'  => [ 'hds-patterns' ],
-			'content'     => '<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|8","bottom":"var:preset|spacing|8"}}},"layout":{"type":"constrained"}} -->
+			'title'      => __( 'FAQ Starter', 'hds' ),
+			'categories' => [ 'hds-patterns' ],
+			'content'    => '<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|8","bottom":"var:preset|spacing|8"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--8);padding-bottom:var(--wp--preset--spacing--8)">
 <!-- wp:paragraph -->
 <p>Hieronder vindt u antwoorden op veelgestelde vragen. Heeft u een vraag die er niet bij staat? Neem dan gerust <a href="/contact/">contact</a> met ons op.</p>
@@ -237,13 +237,13 @@ function hds_register_block_patterns(): void {
 		]
 	);
 
-	// Service Card Grid
+	// Service Card Grid.
 	register_block_pattern(
 		'hds/service-card-grid',
 		[
-			'title'       => __( 'Service Card Grid', 'hds' ),
-			'categories'  => [ 'hds-patterns' ],
-			'content'     => '<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|12","bottom":"var:preset|spacing|12"}}},"className":"service-card-grid-section","layout":{"type":"constrained"}} -->
+			'title'      => __( 'Service Card Grid', 'hds' ),
+			'categories' => [ 'hds-patterns' ],
+			'content'    => '<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|12","bottom":"var:preset|spacing|12"}}},"className":"service-card-grid-section","layout":{"type":"constrained"}} -->
 <div class="wp-block-group service-card-grid-section" style="padding-top:var(--wp--preset--spacing--12);padding-bottom:var(--wp--preset--spacing--12)">
 <!-- wp:heading {"textAlign":"center"} -->
 <h2 class="wp-block-heading has-text-align-center">Onze diensten</h2>
@@ -302,13 +302,13 @@ function hds_register_block_patterns(): void {
 		]
 	);
 
-	// Referenties Page
+	// Referenties Page.
 	register_block_pattern(
 		'hds/referenties-page',
 		[
-			'title'       => __( 'Referenties Pagina', 'hds' ),
-			'categories'  => [ 'hds-patterns' ],
-			'content'     => '<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|8","bottom":"var:preset|spacing|8"}}},"className":"referenties-page","layout":{"type":"constrained"}} -->
+			'title'      => __( 'Referenties Pagina', 'hds' ),
+			'categories' => [ 'hds-patterns' ],
+			'content'    => '<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|8","bottom":"var:preset|spacing|8"}}},"className":"referenties-page","layout":{"type":"constrained"}} -->
 <div class="wp-block-group referenties-page" style="padding-top:var(--wp--preset--spacing--8);padding-bottom:var(--wp--preset--spacing--8)">
 <!-- wp:heading -->
 <h2 class="wp-block-heading">Wat onze klanten zeggen</h2>
@@ -334,13 +334,13 @@ function hds_register_block_patterns(): void {
 		]
 	);
 
-	// Vacancy Page Intro
+	// Vacancy Page Intro.
 	register_block_pattern(
 		'hds/vacancy-intro',
 		[
-			'title'       => __( 'Vacature Pagina Intro', 'hds' ),
-			'categories'  => [ 'hds-patterns' ],
-			'content'     => '<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|8","bottom":"var:preset|spacing|8"}}},"className":"vacancy-intro","layout":{"type":"constrained"}} -->
+			'title'      => __( 'Vacature Pagina Intro', 'hds' ),
+			'categories' => [ 'hds-patterns' ],
+			'content'    => '<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|8","bottom":"var:preset|spacing|8"}}},"className":"vacancy-intro","layout":{"type":"constrained"}} -->
 <div class="wp-block-group vacancy-intro" style="padding-top:var(--wp--preset--spacing--8);padding-bottom:var(--wp--preset--spacing--8)">
 <!-- wp:heading -->
 <h2 class="wp-block-heading">Werken bij Hamdoun Schoonmaak</h2>

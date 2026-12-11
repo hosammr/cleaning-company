@@ -64,6 +64,15 @@ jobs:
           if [[ "${{ github.event_name }}" == "pull_request" ]]; then
             BASE_SHA="${{ github.event.pull_request.base.sha }}"
             RANGE="${BASE_SHA}...${{ github.event.pull_request.head.sha }}"
+
+          elif [[ "${{ github.event_name }}" == "workflow_dispatch" &&
+                  "${{ github.ref_name }}" == "feature/hds-content-manager" &&
+                  "${{ inputs.environment }}" == "staging" ]]; then
+
+            git fetch origin staging --no-tags
+            BASE_SHA="$(git merge-base origin/staging HEAD)"
+            RANGE="${BASE_SHA}..${{ github.sha }}"
+
           else
             BEFORE="${{ github.event.before }}"
 
@@ -230,23 +239,28 @@ jobs:
           (
             github.event_name == 'workflow_dispatch' &&
             inputs.environment == 'staging' &&
-            github.ref_name == 'staging'
+            (
+              github.ref_name == 'staging' ||
+              github.ref_name == 'feature/hds-content-manager'
+            )
           )
         ) &&
         needs.backup.result == 'skipped'
         ||
         (
           (
-            github.event_name == 'push' &&
-            github.ref_name == 'main'
-          ) ||
-          (
-            github.event_name == 'workflow_dispatch' &&
-            inputs.environment == 'production' &&
-            github.ref_name == 'main'
-          )
-        ) &&
-        needs.backup.result == 'success'
+            (
+              github.event_name == 'push' &&
+              github.ref_name == 'main'
+            ) ||
+            (
+              github.event_name == 'workflow_dispatch' &&
+              inputs.environment == 'production' &&
+              github.ref_name == 'main'
+            )
+          ) &&
+          needs.backup.result == 'success'
+        )
       )
     runs-on: ubuntu-24.04
     concurrency:
@@ -266,12 +280,39 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      - name: Verify Staging Target
+        if: >-
+          (
+            github.event_name == 'push' &&
+            github.ref_name == 'staging'
+          ) ||
+          (
+            github.event_name == 'workflow_dispatch' &&
+            inputs.environment == 'staging'
+          )
+        uses: appleboy/ssh-action@v1.2.5
+        env:
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          port: ${{ secrets.DEPLOY_PORT }}
+          envs: DEPLOY_PATH
+          script: |
+            set -eu
+            cd "$DEPLOY_PATH"
+            test -f wp-config.php
+            test -d wp-content
+            test -d wp-admin
+            echo "STAGING_WORDPRESS_ROOT_VERIFIED"
+
       - name: Deploy theme via SSH
         uses: easingthemes/ssh-deploy@v6.0.3
         with:
           SSH_PRIVATE_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-          ARGS: "-rlgoDzvc -i --delete"
-          SOURCE: "wp-content/themes/hds/"
+          ARGS: '-rlgoDzvc -i --delete'
+          SOURCE: 'wp-content/themes/hds/'
           REMOTE_HOST: ${{ secrets.DEPLOY_HOST }}
           REMOTE_USER: ${{ secrets.DEPLOY_USER }}
           REMOTE_PORT: ${{ secrets.DEPLOY_PORT }}
@@ -281,8 +322,8 @@ jobs:
         uses: easingthemes/ssh-deploy@v6.0.3
         with:
           SSH_PRIVATE_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-          ARGS: "-rlgoDzvc -i"
-          SOURCE: "wp-content/mu-plugins/"
+          ARGS: '-rlgoDzvc -i'
+          SOURCE: 'wp-content/mu-plugins/'
           REMOTE_HOST: ${{ secrets.DEPLOY_HOST }}
           REMOTE_USER: ${{ secrets.DEPLOY_USER }}
           REMOTE_PORT: ${{ secrets.DEPLOY_PORT }}

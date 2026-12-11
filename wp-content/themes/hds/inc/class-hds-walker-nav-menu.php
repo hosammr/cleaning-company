@@ -1,5 +1,11 @@
 <?php
 /**
+ * Navigation walker implementation for the HDS theme.
+ *
+ * @package HDS
+ */
+
+/**
  * HDS Navigation Walker.
  *
  * Extends Walker_Nav_Menu to add ARIA attributes, schema.org markup,
@@ -7,10 +13,7 @@
  *
  * Implements: REQ-ACC-020 (keyboard navigation for dropdown menu)
  *            REQ-ACC-005 (ARIA landmarks)
- *
- * @package HDS
  */
-
 class HDS_Walker_Nav_Menu extends \Walker_Nav_Menu {
 
 	/**
@@ -29,6 +32,10 @@ class HDS_Walker_Nav_Menu extends \Walker_Nav_Menu {
 
 	/**
 	 * Start level — wrap sub-menus with ARIA.
+	 *
+	 * @param string   $output Passed by reference. Used to append the menu output.
+	 * @param int      $depth  Depth of the current menu item.
+	 * @param stdClass $args   An object of menu item arguments.
 	 */
 	public function start_lvl( &$output, $depth = 0, $args = null ): void {
 		$indent  = str_repeat( "\t", $depth );
@@ -46,11 +53,17 @@ class HDS_Walker_Nav_Menu extends \Walker_Nav_Menu {
 
 		$aria_label = $parent_title ? trim( $parent_title ) . ' ' . __( 'submenu', 'hds' ) : __( 'submenu', 'hds' );
 
-		$output .= "\n{$indent}<ul{$id_attr} class=\"" . esc_attr( $class_names ) . "\" aria-label=\"" . esc_attr( $aria_label ) . "\">\n";
+		$output .= "\n{$indent}<ul{$id_attr} class=\"" . esc_attr( $class_names ) . '" aria-label="' . esc_attr( $aria_label ) . "\">\n";
 	}
 
 	/**
 	 * Start element — add ARIA attributes to menu items with children.
+	 *
+	 * @param string   $output            Passed by reference. Used to append the menu output.
+	 * @param WP_Post  $data_object       The current menu item object.
+	 * @param int      $depth             Depth of the current menu item.
+	 * @param stdClass $args              An object of menu item arguments.
+	 * @param int      $current_object_id ID of the current menu item.
 	 */
 	public function start_el( &$output, $data_object, $depth = 0, $args = null, $current_object_id = 0 ): void {
 		$indent = $depth ? str_repeat( "\t", $depth ) : '';
@@ -101,8 +114,8 @@ class HDS_Walker_Nav_Menu extends \Walker_Nav_Menu {
 		$title = apply_filters( 'nav_menu_item_title', $title, $data_object, $args, $depth );
 
 		if ( $args->walker->has_children ) {
-			$this->submenu_labels[ $depth ]       = $title;
-			$this->submenu_parent_ids[ $depth ]   = $data_object->ID;
+			$this->submenu_labels[ $depth ]     = $title;
+			$this->submenu_parent_ids[ $depth ] = $data_object->ID;
 		}
 
 		$item_output  = $args->before;

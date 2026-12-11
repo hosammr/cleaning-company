@@ -118,7 +118,7 @@ const {
 	 * Service page meta panel.
 	 */
 	function ServiceMetaPanel() {
-		if ( data.postType !== 'page' ) return null;
+		if ( data.postType !== 'page' || ! data.isServicePage ) return null;
 
 		const fields = data.serviceFields || {};
 		const fieldKeys = Object.keys( fields );

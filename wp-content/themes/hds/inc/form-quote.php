@@ -15,9 +15,9 @@
  * @return string Form HTML or success message.
  */
 function hds_render_quote_form(): string {
-	$errors   = [];
-	$success  = false;
-	$data     = [];
+	$errors    = [];
+	$success   = false;
+	$data      = [];
 	$submitted = isset( $_POST['hds_quote_submit'] );
 
 	if ( $submitted && ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['hds_quote_nonce'] ?? '' ) ), 'hds_quote_form' ) ) {
@@ -38,21 +38,33 @@ function hds_render_quote_form(): string {
 					$errors['duplicate'] = __( 'U heeft dit verzoek onlangs al verzonden. Controleer uw inbox of neem telefonisch contact met ons op.', 'hds' );
 				} else {
 					set_transient( $dup_key, 1, 60 );
-					$attachment = hds_quote_handle_upload( $_FILES );
-					$sent       = hds_quote_send_notification( $data, $attachment );
+					$has_upload = isset( $_FILES['hds_qf_file']['error'] )
+						&& is_scalar( $_FILES['hds_qf_file']['error'] )
+						&& UPLOAD_ERR_OK === (int) $_FILES['hds_qf_file']['error'];
+					$attachment = '';
 
-					// Always remove the temporary attachment, whether the
-					// mail was sent or not. No quote upload may remain on
-					// disk after the request.
-					if ( '' !== $attachment && file_exists( $attachment ) ) {
-						unlink( $attachment );
+					if ( $has_upload ) {
+						$attachment = hds_quote_handle_upload( $_FILES );
+						if ( '' === $attachment ) {
+							delete_transient( $dup_key );
+							$errors['hds_qf_file'] = __( 'Het bijgevoegde bestand kon niet veilig worden verwerkt. Probeer het opnieuw.', 'hds' );
+						}
 					}
 
-					if ( $sent ) {
-						$success = true;
-					} else {
-						delete_transient( $dup_key );
-						$errors['mail'] = __( 'Uw aanvraag kon niet worden verzonden. Probeer het opnieuw of neem telefonisch contact met ons op.', 'hds' );
+					if ( empty( $errors ) ) {
+						$sent = hds_quote_send_notification( $data, $attachment );
+
+						// Remove the temporary attachment after the mail attempt.
+						if ( '' !== $attachment && file_exists( $attachment ) ) {
+							wp_delete_file( $attachment );
+						}
+
+						if ( $sent ) {
+							$success = true;
+						} else {
+							delete_transient( $dup_key );
+							$errors['mail'] = __( 'Uw aanvraag kon niet worden verzonden. Probeer het opnieuw of neem telefonisch contact met ons op.', 'hds' );
+						}
 					}
 				}
 			}
@@ -322,22 +334,32 @@ function hds_render_quote_form(): string {
  * @return array Sanitized data.
  */
 function hds_quote_sanitize_submission( array $post ): array {
+	$services = $post['hds_qf_services'] ?? [];
+	$services = is_array( $services ) ? $services : [];
+	$services = array_filter( $services, 'is_scalar' );
+	$services = array_map( 'sanitize_text_field', wp_unslash( $services ) );
+
+	$get_text = static function ( string $key ) use ( $post ): string {
+		$value = $post[ $key ] ?? '';
+		if ( ! is_scalar( $value ) ) {
+			return '';
+		}
+		return sanitize_text_field( wp_unslash( (string) $value ) );
+	};
+
 	return [
-		'hds_qf_bedrijf'   => sanitize_text_field( wp_unslash( $post['hds_qf_bedrijf'] ?? '' ) ),
-		'hds_qf_contact'   => sanitize_text_field( wp_unslash( $post['hds_qf_contact'] ?? '' ) ),
-		'hds_qf_email'     => sanitize_email( wp_unslash( $post['hds_qf_email'] ?? '' ) ),
-		'hds_qf_phone'     => sanitize_text_field( wp_unslash( $post['hds_qf_phone'] ?? '' ) ),
-		'hds_qf_postcode'  => sanitize_text_field( wp_unslash( $post['hds_qf_postcode'] ?? '' ) ),
-		'hds_qf_type'      => sanitize_text_field( wp_unslash( $post['hds_qf_type'] ?? '' ) ),
-		'hds_qf_services'  => array_values( array_intersect(
-			array_map( 'sanitize_text_field', wp_unslash( $post['hds_qf_services'] ?? [] ) ),
-			array_keys( hds_quote_services() )
-		) ),
-		'hds_qf_surface'   => absint( wp_unslash( $post['hds_qf_surface'] ?? 0 ) ),
-		'hds_qf_frequency' => sanitize_text_field( wp_unslash( $post['hds_qf_frequency'] ?? '' ) ),
-		'hds_qf_start'     => sanitize_text_field( wp_unslash( $post['hds_qf_start'] ?? '' ) ),
-		'hds_qf_message'   => sanitize_textarea_field( wp_unslash( $post['hds_qf_message'] ?? '' ) ),
-		'hds_qf_privacy'   => (int) ( $post['hds_qf_privacy'] ?? 0 ),
+		'hds_qf_bedrijf'   => $get_text( 'hds_qf_bedrijf' ),
+		'hds_qf_contact'   => $get_text( 'hds_qf_contact' ),
+		'hds_qf_email'     => sanitize_email( $get_text( 'hds_qf_email' ) ),
+		'hds_qf_phone'     => $get_text( 'hds_qf_phone' ),
+		'hds_qf_postcode'  => $get_text( 'hds_qf_postcode' ),
+		'hds_qf_type'      => $get_text( 'hds_qf_type' ),
+		'hds_qf_services'  => array_values( array_intersect( $services, array_keys( hds_quote_services() ) ) ),
+		'hds_qf_surface'   => absint( $get_text( 'hds_qf_surface' ) ),
+		'hds_qf_frequency' => $get_text( 'hds_qf_frequency' ),
+		'hds_qf_start'     => $get_text( 'hds_qf_start' ),
+		'hds_qf_message'   => sanitize_textarea_field( is_scalar( $post['hds_qf_message'] ?? '' ) ? wp_unslash( (string) ( $post['hds_qf_message'] ?? '' ) ) : '' ),
+		'hds_qf_privacy'   => is_scalar( $post['hds_qf_privacy'] ?? 0 ) ? (int) $post['hds_qf_privacy'] : 0,
 	];
 }
 
@@ -402,25 +424,44 @@ function hds_quote_validate_submission( array $data, array $files ): array {
 		$errors['hds_qf_privacy'] = __( 'U moet akkoord gaan met de privacyverklaring.', 'hds' );
 	}
 
-	if ( ! empty( $files['hds_qf_file']['name'] ) ) {
-		$max_size = 5 * 1024 * 1024; // 5 MB
-		if ( isset( $files['hds_qf_file']['size'] ) && (int) $files['hds_qf_file']['size'] > $max_size ) {
-			$errors['hds_qf_file'] = __( 'Het bestand is te groot. Maximum is 5 MB.', 'hds' );
-		}
-		$allowed = hds_quote_allowed_file_types();
-		$ext     = strtolower( pathinfo( $files['hds_qf_file']['name'], PATHINFO_EXTENSION ) );
-		if ( ! array_key_exists( $ext, $allowed ) ) {
-			$errors['hds_qf_file'] = __( 'Ongeldig bestandsformaat. Toegestaan: PDF, JPG, JPEG, PNG, DOC, DOCX.', 'hds' );
-		} else {
-			$tmp_name = isset( $files['hds_qf_file']['tmp_name'] ) ? (string) $files['hds_qf_file']['tmp_name'] : '';
-			if ( '' !== $tmp_name && is_readable( $tmp_name ) && function_exists( 'finfo_open' ) ) {
-				$finfo     = finfo_open( FILEINFO_MIME_TYPE );
-				$real_mime = $finfo ? (string) finfo_file( $finfo, $tmp_name ) : '';
-				if ( $finfo ) {
-					finfo_close( $finfo );
-				}
-				if ( ! in_array( $real_mime, $allowed[ $ext ], true ) ) {
-					$errors['hds_qf_file'] = __( 'De inhoud van het bestand komt niet overeen met het toegestane bestandsformaat.', 'hds' );
+	if ( isset( $files['hds_qf_file'] ) ) {
+		$file       = $files['hds_qf_file'];
+		$file_error = is_array( $file ) && isset( $file['error'] ) && is_scalar( $file['error'] )
+			? (int) $file['error']
+			: -1;
+
+		if ( -1 === $file_error ) {
+			$errors['hds_qf_file'] = __( 'Het bijgevoegde bestand is ongeldig.', 'hds' );
+		} elseif ( UPLOAD_ERR_NO_FILE !== $file_error ) {
+			if ( UPLOAD_ERR_OK !== $file_error ) {
+				$errors['hds_qf_file'] = __( 'Het uploaden van het bestand is niet gelukt. Probeer het opnieuw.', 'hds' );
+			} elseif ( ! is_array( $file ) || empty( $file['name'] ) || empty( $file['tmp_name'] ) || ! is_scalar( $file['name'] ) || ! is_scalar( $file['tmp_name'] ) ) {
+				$errors['hds_qf_file'] = __( 'Het bijgevoegde bestand is ongeldig.', 'hds' );
+			} else {
+				$name     = (string) $file['name'];
+				$tmp_name = (string) $file['tmp_name'];
+				$size     = isset( $file['size'] ) && is_scalar( $file['size'] ) ? (int) $file['size'] : 0;
+				$max_size = 5 * 1024 * 1024;
+				$allowed  = hds_quote_allowed_file_types();
+				$ext      = strtolower( pathinfo( $name, PATHINFO_EXTENSION ) );
+
+				if ( $size <= 0 || $size > $max_size ) {
+					$errors['hds_qf_file'] = __( 'Het bestand is leeg of te groot. Maximum is 5 MB.', 'hds' );
+				} elseif ( ! array_key_exists( $ext, $allowed ) ) {
+					$errors['hds_qf_file'] = __( 'Ongeldig bestandsformaat. Toegestaan: PDF, JPG, JPEG, PNG, DOC, DOCX.', 'hds' );
+				} elseif ( ! is_uploaded_file( $tmp_name ) || ! is_readable( $tmp_name ) ) {
+					$errors['hds_qf_file'] = __( 'Het bijgevoegde bestand kon niet worden gecontroleerd.', 'hds' );
+				} elseif ( ! function_exists( 'finfo_open' ) ) {
+					$errors['hds_qf_file'] = __( 'Het bestand kan momenteel niet veilig worden gecontroleerd.', 'hds' );
+				} else {
+					$finfo     = finfo_open( FILEINFO_MIME_TYPE );
+					$real_mime = $finfo ? (string) finfo_file( $finfo, $tmp_name ) : '';
+					if ( $finfo ) {
+						finfo_close( $finfo );
+					}
+					if ( ! in_array( $real_mime, $allowed[ $ext ], true ) ) {
+						$errors['hds_qf_file'] = __( 'De inhoud van het bestand komt niet overeen met het toegestane bestandsformaat.', 'hds' );
+					}
 				}
 			}
 		}
@@ -471,16 +512,25 @@ function hds_quote_allowed_file_types(): array {
  * @return string Empty string or path to the temporary file.
  */
 function hds_quote_handle_upload( array $files ): string {
-	$files = wp_unslash( $files );
-
-	if ( empty( $files['hds_qf_file']['tmp_name'] ) || empty( $files['hds_qf_file']['name'] ) ) {
+	if ( ! isset( $files['hds_qf_file'] ) || ! is_array( $files['hds_qf_file'] ) ) {
 		return '';
 	}
 
-	$tmp_name = (string) $files['hds_qf_file']['tmp_name'];
-	$name     = (string) $files['hds_qf_file']['name'];
-	$size     = isset( $files['hds_qf_file']['size'] ) ? (int) $files['hds_qf_file']['size'] : 0;
-	$max_size = 5 * 1024 * 1024; // 5 MB
+	$file = $files['hds_qf_file'];
+	if ( ! isset( $file['error'], $file['tmp_name'], $file['name'], $file['size'] )
+		|| ! is_scalar( $file['error'] )
+		|| UPLOAD_ERR_OK !== (int) $file['error']
+		|| ! is_scalar( $file['tmp_name'] )
+		|| ! is_scalar( $file['name'] )
+		|| ! is_scalar( $file['size'] )
+	) {
+		return '';
+	}
+
+	$tmp_name = (string) $file['tmp_name'];
+	$name     = sanitize_file_name( (string) $file['name'] );
+	$size     = (int) $file['size'];
+	$max_size = 5 * 1024 * 1024;
 	$allowed  = hds_quote_allowed_file_types();
 	$ext      = strtolower( pathinfo( $name, PATHINFO_EXTENSION ) );
 
@@ -488,27 +538,28 @@ function hds_quote_handle_upload( array $files ): string {
 		return '';
 	}
 
-	if ( ! is_readable( $tmp_name ) ) {
+	if ( ! is_uploaded_file( $tmp_name ) || ! is_readable( $tmp_name ) || ! function_exists( 'finfo_open' ) ) {
 		return '';
 	}
 
-	$real_mime = '';
-	if ( function_exists( 'finfo_open' ) ) {
-		$finfo = finfo_open( FILEINFO_MIME_TYPE );
-		if ( $finfo ) {
-			$real_mime = (string) finfo_file( $finfo, $tmp_name );
-			finfo_close( $finfo );
-		}
+	$finfo = finfo_open( FILEINFO_MIME_TYPE );
+	if ( ! $finfo ) {
+		return '';
 	}
+	$real_mime = (string) finfo_file( $finfo, $tmp_name );
+	finfo_close( $finfo );
 
 	if ( ! in_array( $real_mime, $allowed[ $ext ], true ) ) {
 		return '';
 	}
 
-	$safe_base = pathinfo( sanitize_file_name( $name ), PATHINFO_FILENAME );
+	$safe_base = pathinfo( $name, PATHINFO_FILENAME );
 	$dest      = sys_get_temp_dir() . '/hds-quote-' . wp_generate_password( 12, false, false ) . '-' . $safe_base . '.' . $ext;
 
 	if ( ! copy( $tmp_name, $dest ) ) {
+		if ( file_exists( $dest ) ) {
+			wp_delete_file( $dest );
+		}
 		return '';
 	}
 
@@ -561,8 +612,8 @@ function hds_quote_send_notification( array $data, string $attachment = '' ): bo
 		implode( ', ', $chosen ),
 		$data['hds_qf_surface'],
 		$frequencies[ $data['hds_qf_frequency'] ] ?? $data['hds_qf_frequency'],
-		$data['hds_qf_start'] ?: __( 'Niet opgegeven', 'hds' ),
-		$data['hds_qf_message'] ?: __( 'Geen opmerkingen.', 'hds' )
+		! empty( $data['hds_qf_start'] ) ? $data['hds_qf_start'] : __( 'Niet opgegeven', 'hds' ),
+		! empty( $data['hds_qf_message'] ) ? $data['hds_qf_message'] : __( 'Geen opmerkingen.', 'hds' )
 	);
 
 	$headers = [
@@ -583,14 +634,14 @@ function hds_quote_send_notification( array $data, string $attachment = '' ): bo
  */
 function hds_quote_building_types(): array {
 	return [
-		'kantoor'        => __( 'Kantoor', 'hds' ),
-		'school'         => __( 'School / Onderwijs', 'hds' ),
-		'zorg'           => __( 'Zorginstelling', 'hds' ),
-		'winkel'         => __( 'Winkel / Retail', 'hds' ),
-		'horeca'         => __( 'Horeca', 'hds' ),
-		'industrieel'    => __( 'Industrieel / Bedrijfshal', 'hds' ),
-		'vve'            => __( 'VvE / Appartementencomplex', 'hds' ),
-		'anders'         => __( 'Anders', 'hds' ),
+		'kantoor'     => __( 'Kantoor', 'hds' ),
+		'school'      => __( 'School / Onderwijs', 'hds' ),
+		'zorg'        => __( 'Zorginstelling', 'hds' ),
+		'winkel'      => __( 'Winkel / Retail', 'hds' ),
+		'horeca'      => __( 'Horeca', 'hds' ),
+		'industrieel' => __( 'Industrieel / Bedrijfshal', 'hds' ),
+		'vve'         => __( 'VvE / Appartementencomplex', 'hds' ),
+		'anders'      => __( 'Anders', 'hds' ),
 	];
 }
 
@@ -601,13 +652,13 @@ function hds_quote_building_types(): array {
  */
 function hds_quote_services(): array {
 	return [
-		'kantoor-schoonmaak'     => __( 'Kantoorreiniging', 'hds' ),
-		'glasbewassing'          => __( 'Glasbewassing', 'hds' ),
-		'gevelreiniging'         => __( 'Gevelreiniging', 'hds' ),
-		'reguliere-schoonmaak'   => __( 'Reguliere schoonmaak', 'hds' ),
-		'vloeronderhoud'         => __( 'Vloeronderhoud', 'hds' ),
-		'vve-service'            => __( 'VvE service', 'hds' ),
-		'oplevering-schoonmaak'  => __( 'Oplevering schoonmaak', 'hds' ),
+		'kantoor-schoonmaak'                => __( 'Kantoorreiniging', 'hds' ),
+		'glasbewassing'                     => __( 'Glasbewassing', 'hds' ),
+		'gevelreiniging'                    => __( 'Gevelreiniging', 'hds' ),
+		'reguliere-schoonmaak'              => __( 'Reguliere schoonmaak', 'hds' ),
+		'vloeronderhoud'                    => __( 'Vloeronderhoud', 'hds' ),
+		'vve-service'                       => __( 'VvE service', 'hds' ),
+		'oplevering-schoonmaak'             => __( 'Oplevering schoonmaak', 'hds' ),
 		'scholen-en-kinderopvang-reiniging' => __( 'Scholen en kinderopvang reiniging', 'hds' ),
 	];
 }
@@ -619,11 +670,11 @@ function hds_quote_services(): array {
  */
 function hds_quote_frequencies(): array {
 	return [
-		'dagelijks'      => __( 'Dagelijks', 'hds' ),
-		'wekelijks'      => __( 'Wekelijks', 'hds' ),
-		'tweewekelijks'  => __( 'Tweewekelijks', 'hds' ),
-		'maandelijks'    => __( 'Maandelijks', 'hds' ),
-		'eenmalig'       => __( 'Eenmalig / Project', 'hds' ),
+		'dagelijks'     => __( 'Dagelijks', 'hds' ),
+		'wekelijks'     => __( 'Wekelijks', 'hds' ),
+		'tweewekelijks' => __( 'Tweewekelijks', 'hds' ),
+		'maandelijks'   => __( 'Maandelijks', 'hds' ),
+		'eenmalig'      => __( 'Eenmalig / Project', 'hds' ),
 	];
 }
 
@@ -635,12 +686,12 @@ function hds_quote_frequencies(): array {
  */
 function hds_has_plugin_form( string $content ): bool {
 	$patterns = [
-		'\[gravityform',       // Gravity Forms shortcode
-		'wp:gravityforms/',    // Gravity Forms block
-		'\[contact-form-7',    // Contact Form 7 shortcode
-		'wp:contact-form-7/',  // Contact Form 7 block
-		'\[wpforms',           // WPForms shortcode
-		'\[formidable',        // Formidable shortcode
+		'\[gravityform',       // Gravity Forms shortcode.
+		'wp:gravityforms/',    // Gravity Forms block.
+		'\[contact-form-7',    // Contact Form 7 shortcode.
+		'wp:contact-form-7/',  // Contact Form 7 block.
+		'\[wpforms',           // WPForms shortcode.
+		'\[formidable',        // Formidable shortcode.
 	];
 	foreach ( $patterns as $pattern ) {
 		if ( false !== stripos( $content, $pattern ) ) {

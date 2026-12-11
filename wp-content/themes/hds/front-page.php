@@ -47,7 +47,7 @@ get_header();
 		$header_action    = array();
 		if ( $services_landing && 'publish' === $services_landing->post_status ) {
 			$header_action = array(
-				'text' => __( 'Alle diensten bekijken', 'hds' ),
+				'text' => hds_home_content( 'services_link_text' ),
 				'url'  => get_permalink( $services_landing ),
 			);
 		}
@@ -55,10 +55,10 @@ get_header();
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Section HTML is composed from escaped fragments.
 		echo hds_render_service_card_grid(
 			$home_services,
-			__( 'Professionele oplossingen voor elke ruimte', 'hds' ),
-			__( 'Professionele schoonmaak- en onderhoudsdiensten voor uw bedrijf.', 'hds' ),
+			hds_home_content( 'services_title' ),
+			hds_home_content( 'services_subtitle' ),
 			4,
-			__( 'Onze diensten', 'hds' ),
+			hds_home_content( 'services_eyebrow' ),
 			$header_action,
 			'left',
 			'onze-diensten'
@@ -93,13 +93,13 @@ get_header();
 		?>
 		<section class="home-testimonials">
 			<div class="container">
-				<?php echo hds_section_header( __( 'Wat onze klanten zeggen', 'hds' ), '', 'center' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo hds_section_header( hds_home_content( 'testimonials_title' ), '', 'center' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php
 				echo do_blocks( '<!-- wp:hds/testimonial {"count":3,"showRating":true} /-->' );
 				?>
 				<p style="margin-top:var(--wp--preset--spacing--6);text-align:center">
 					<a href="<?php echo esc_url( home_url( '/referenties/' ) ); ?>" class="btn btn--outline">
-						<?php esc_html_e( 'Bekijk alle referenties', 'hds' ); ?>
+						<?php echo esc_html( hds_home_content( 'testimonials_link_text' ) ); ?>
 					</a>
 				</p>
 			</div>
@@ -108,21 +108,18 @@ get_header();
 	}
 
 	// Section 6: CTA Banner
+	$home_cta_trust = hds_home_content_lines( 'cta_trust' );
 	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Section HTML is composed from escaped fragments.
 	echo hds_cta_section(
-		__( 'Wilt u een vrijblijvende offerte?', 'hds' ),
-		__( 'Wij denken graag met u mee over de beste oplossing voor uw situatie.', 'hds' ),
-		__( 'Offerte aanvragen', 'hds' ),
+		hds_home_content( 'cta_title' ),
+		hds_home_content( 'cta_text' ),
+		hds_home_content( 'cta_button_text' ),
 		home_url( '/offerte-aanvragen/' ),
 		'light',
+		$home_cta_trust,
+		hds_home_content( 'cta_eyebrow' ),
 		array(
-			__( 'Geen verplichtingen', 'hds' ),
-			__( 'Reactie binnen één werkdag', 'hds' ),
-			__( 'Offerte op maat', 'hds' ),
-		),
-		__( 'Vrijblijvende offerte', 'hds' ),
-		array(
-			'text' => __( 'Contact met ons opnemen', 'hds' ),
+			'text' => hds_home_content( 'cta_secondary_text' ),
 			'url'  => home_url( '/contact/' ),
 		)
 	);
@@ -137,7 +134,7 @@ get_header();
 		?>
 		<section class="home-latest-posts">
 			<div class="container">
-				<?php echo hds_section_header( __( 'Laatste nieuws', 'hds' ), __( 'Tips, nieuws en updates van Hamdoun Schoonmaak.', 'hds' ), 'center' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo hds_section_header( hds_home_content( 'news_title' ), hds_home_content( 'news_subtitle' ), 'center' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<div class="hds-grid hds-grid--posts" style="--hds-grid-columns:3">
 					<?php foreach ( $latest_posts as $post_item ) : ?>
 						<article class="hds-post-card">

@@ -39,6 +39,14 @@
 
   <rule ref="PHPCompatibilityWP"/>
 
+  <rule ref="WordPress.WP.Capabilities">
+    <properties>
+      <property name="custom_capabilities" type="array">
+        <element value="edit_hds_content"/>
+      </property>
+    </properties>
+  </rule>
+
   <rule ref="WordPress.WP.I18n">
     <properties>
       <property name="text_domain" value="hds"/>
