@@ -31,9 +31,12 @@ get_header();
 		the_post();
 		$home_hero_image_id  = (int) get_post_meta( get_the_ID(), 'hds_hero_image', true );
 		$home_hero_image_url = $home_hero_image_id ? wp_get_attachment_image_url( $home_hero_image_id, 'hds-hero' ) : false;
+		$home_hero_image_style = $home_hero_image_url
+			? sprintf( '--hds-home-hero-image: url("%s");', esc_url( $home_hero_image_url ) )
+			: '';
 		?>
 		<article <?php post_class(); ?>>
-			<div class="entry-content"<?php if ( $home_hero_image_url ) : ?> style="<?php echo esc_attr( '--hds-home-hero-image: url(\'' . esc_url( $home_hero_image_url ) . '\');' ); ?>"<?php endif; ?>>
+			<div class="entry-content" style="<?php echo esc_attr( $home_hero_image_style ); ?>">
 				<?php the_content(); ?>
 			</div>
 		</article>
