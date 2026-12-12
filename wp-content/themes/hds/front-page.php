@@ -25,12 +25,15 @@ get_header();
 
 <main id="main" class="site-main">
 	<?php
-	// Section 1: Hero Banner — rendered via the_content()
+	// Section 1: Hero Banner — rendered via the_content().
+	// The homepage Hero image is independent from the page Featured Image.
 	while ( have_posts() ) :
 		the_post();
+		$home_hero_image_id  = (int) get_post_meta( get_the_ID(), 'hds_hero_image', true );
+		$home_hero_image_url = $home_hero_image_id ? wp_get_attachment_image_url( $home_hero_image_id, 'hds-hero' ) : false;
 		?>
 		<article <?php post_class(); ?>>
-			<div class="entry-content">
+			<div class="entry-content"<?php if ( $home_hero_image_url ) : ?> style="<?php echo esc_attr( '--hds-home-hero-image: url(&quot;' . esc_url( $home_hero_image_url ) . '&quot;);' ); ?>"<?php endif; ?>>
 				<?php the_content(); ?>
 			</div>
 		</article>
