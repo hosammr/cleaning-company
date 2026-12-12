@@ -33,7 +33,7 @@ get_header();
 		$home_hero_image_url = $home_hero_image_id ? wp_get_attachment_image_url( $home_hero_image_id, 'hds-hero' ) : false;
 		?>
 		<article <?php post_class(); ?>>
-			<div class="entry-content"<?php if ( $home_hero_image_url ) : ?> style="<?php echo esc_attr( '--hds-home-hero-image: url(&quot;' . esc_url( $home_hero_image_url ) . '&quot;);' ); ?>"<?php endif; ?>>
+			<div class="entry-content"<?php if ( $home_hero_image_url ) : ?> style="<?php echo esc_attr( '--hds-home-hero-image: url(\'' . esc_url( $home_hero_image_url ) . '\');' ); ?>"<?php endif; ?>>
 				<?php the_content(); ?>
 			</div>
 		</article>
